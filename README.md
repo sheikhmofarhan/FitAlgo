@@ -1,173 +1,143 @@
-# FITALGO
 
-**Private workout and nutrition tracking for Android and iOS.**
+# FitAlgo
 
-<p align="center">
-  <a href="https://github.com/rfivesix/fitalgo/stargazers">
-    <img src="https://img.shields.io/github/stars/rfivesix/fitalgo?style=for-the-badge&color=F5B301" alt="Stars">
-  </a>
-  <a href="https://github.com/rfivesix/fitalgo/network/members">
-    <img src="https://img.shields.io/github/forks/rfivesix/fitalgo?style=for-the-badge&color=4C9BE8" alt="Forks">
-  </a>
-  <a href="https://github.com/rfivesix/fitalgo/issues">
-    <img src="https://img.shields.io/github/issues/rfivesix/fitalgo?style=for-the-badge&color=E05D44" alt="Open Issues">
-  </a>
-  <a href="https://github.com/rfivesix/fitalgo/releases">
-    <img src="https://img.shields.io/github/v/release/rfivesix/fitalgo?style=for-the-badge&color=34C759" alt="Latest Release">
-  </a>
-  <a href="https://github.com/rfivesix/fitalgo/watchers">
-    <img src="https://img.shields.io/github/watchers/rfivesix/fitalgo?style=for-the-badge&color=7A3EF0" alt="Watchers">
-  </a>
-</p>
+**Privacy-focused workout, nutrition, and fitness tracking application for Android and iOS.**
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Flutter-App-02569B?style=for-the-badge&logo=flutter&logoColor=white" alt="Flutter">
-  <img src="https://img.shields.io/badge/Drift-Local%20Database-0175C2?style=for-the-badge&logo=sqlite&logoColor=white" alt="Drift">
-  <img src="https://img.shields.io/badge/Offline%20First-Architecture-2E8B57?style=for-the-badge" alt="Offline First">
-  <img src="https://img.shields.io/badge/Android%20%26%20iOS-Supported-111827?style=for-the-badge" alt="Android and iOS">
-</p>
+![Flutter](https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white)
+![Dart](https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+![License](https://img.shields.io/badge/License-GPL--3.0-green?style=for-the-badge)
 
-<br />
+## About FitAlgo
 
-FITALGO is an open-source, offline-first fitness app for logging workouts, calories, macros, bodyweight, and recovery — without ads, mandatory accounts, or analytics SDKs.
+FitAlgo is an open-source, offline-first fitness application designed to simplify workout tracking, nutrition management, and personal fitness monitoring.
 
-Designed for people who want serious tracking without social feeds, gamification, or subscription pressure, FITALGO prioritizes **privacy**, **local data ownership**, and **transparent analytics**.
+This project is a customized version of Train Libre, adapted to reflect my personal design preferences, branding, and academic project requirements.
 
-### Screenshots
-
-<div align="center">
-  <table>
-    <tr>
-      <td width="24%" align="center">
-        <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_diary.png" alt="Diary Log" width="100%"><br>
-        <sub><b>Diary</b></sub>
-      </td>
-      <td width="24%" align="center">
-        <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_running_workout.png" alt="Workout Tracking" width="100%"><br>
-        <sub><b>Workout</b></sub>
-      </td>
-      <td width="24%" align="center">
-        <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_nutrition.png" alt="Nutrition Tracking" width="100%"><br>
-        <sub><b>Nutrition</b></sub>
-      </td>
-      <td width="24%" align="center">
-        <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_ai.png" alt="AI Meal Capture" width="100%"><br>
-        <sub><b>AI Meal Capture</b></sub>
-      </td>
-    </tr>
-    <tr>
-      <td width="24%" align="center">
-        <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_recovery.png" alt="Recovery Trends" width="100%"><br>
-        <sub><b>Recovery</b></sub>
-      </td>
-      <td width="24%" align="center">
-        <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_measurements.png" alt="Body Measurements" width="100%"><br>
-        <sub><b>Measurements</b></sub>
-      </td>
-      <td width="24%" align="center">
-        <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_data.png" alt="Data Insights" width="100%"><br>
-        <sub><b>Data Insights</b></sub>
-      </td>
-      <td width="24%"></td>
-    </tr>
-  </table>
-</div>
-
-## Download & Install
-
-<table align="center">
-  <tr>
-    <td align="center" valign="middle" width="250">
-      <a href="https://apps.apple.com/us/app/fitalgo/id6767055511">
-        <img
-          src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
-          alt="Get it on App Store"
-          width="100%"
-        />
-      </a>
-      <br><sub><b>App Store Release</b></sub>
-    </td>
-    <td width="30"></td>
-    <td align="center" valign="middle" width="250">
-      <a href="http://apps.obtainium.imranr.dev/redirect.html?r=obtainium://add/https://github.com/rfivesix/fitalgo/releases">
-        <img
-          src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png"
-          alt="Get it on Obtainium"
-          width="100%"
-        />
-      </a>
-      <br><sub><b>Android (via Obtainium)</b></sub>
-    </td>
-    <td width="30"></td>
-    <td align="center" valign="middle" width="250">
-      <a href="https://rfivesix.github.io/fitalgo/fdroid/repo?fingerprint=759124FF05FDCFA070EB2475D86D79614AE4F58779E391C8AE44C4EDC7A2CFB8">
-        <img
-          src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png"
-          alt="Get it on F-Droid"
-          width="100%"
-        />
-      </a>
-      <br><sub><b>Android (via F-Droid)</b></sub>
-    </td>
-  </tr>
-</table>
-
-*Google Play release is currently not available.*
-
-## Platform Support
-
-FITALGO is built with Flutter and supports:
-- **iOS** (Active)
-- **Android** (Active)
+The customization was carried out using AI-assisted development as part of my Diploma in Information Technology academic journey.
 
 ## Key Features
 
-- **Workout Tracker:** Log sets (warm-up, failure, dropsets), routines, and session history.
-- **Calorie & Macro Tracker:** Track nutrition, hydration, and supplements with adaptive weekly guidance.
-- **Bodyweight & Recovery Analytics:** Deep insights into muscle readiness, volume trends, and body measurements.
-- **Next-Gen AI Meal Capture:** Capture meals from photos or text via BYOK (Bring Your Own Key) setup. Fully integrated with a holistic culinary anchor (`mealContext`) and a state-aware "Top-N Fuzzy Alternatives" SQLite matching system that prevents hallucinations. Always reviewable and self-repairing before saving.
-- **Privacy & Local-First:** Data stays on device. Optional one-way health export to Apple Health and Google Health Connect.
+- **Workout Tracking:** Record exercises, sets, repetitions, routines, and workout history.
+- **Nutrition Tracking:** Monitor calories, macronutrients, hydration, and supplements.
+- **Progress Monitoring:** Track bodyweight, body measurements, and fitness trends.
+- **AI Meal Capture:** Optional AI-assisted meal logging using a personal API key.
+- **Recovery Analytics:** Monitor muscle recovery and workout volume.
+- **Offline-First Architecture:** Store fitness data locally on the device.
+- **Privacy-Focused:** No mandatory accounts or advertising.
+- **Cross-Platform Support:** Designed for Android and iOS.
 
-## Privacy & Philosophy
+## Screenshots
 
-- **No Ads. No Mandatory Account. No Analytics SDKs.**
-- **Offline-First:** Your data stays local unless you explicitly choose otherwise.
-- **Open-Source Transparency:** Trust through public code and understandable data flows.
-- **User-Controlled AI:** Optional AI features require your own API key; no data is sent to providers without opt-in.
+<p align="center">
+  <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_diary.png" width="23%" alt="Diary">
+  <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_running_workout.png" width="23%" alt="Workout">
+  <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_nutrition.png" width="23%" alt="Nutrition">
+  <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_ai.png" width="23%" alt="AI Meal Capture">
+</p>
+
+<p align="center">
+  <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_recovery.png" width="23%" alt="Recovery">
+  <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_measurements.png" width="23%" alt="Measurements">
+  <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_data.png" width="23%" alt="Data Insights">
+</p>
+
+*Screenshots from the underlying application, included to illustrate its features.*
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Flutter | Cross-platform application development |
+| Dart | Application programming language |
+| SQLite | Local data storage |
+| Drift | Database management |
+| AI Integration | Optional intelligent meal logging |
+| Git & GitHub | Version control and source code hosting |
+
+## Getting Started
+
+### Prerequisites
+
+- Flutter SDK
+- Dart SDK
+- Android Studio or Visual Studio Code
+- Android emulator or compatible physical device
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/sheikhmofarhan/FitAlgo.git
+```
+
+Navigate to the project directory:
+
+```bash
+cd FitAlgo
+```
+
+Install dependencies:
+
+```bash
+flutter pub get
+```
+
+Run the application:
+
+```bash
+flutter run
+```
 
 ## Documentation
 
-This project features a comprehensive, modular documentation suite split by target audience and component. Use the links below to access the technical resources:
+Technical documentation is available in the following files:
 
-### Developer Resources
-*   [Developer Overview](documentation/developer/overview.md): Technical vision, key architectural pillars, technology stack, and testing philosophy.
-*   [Architecture & SQLite Lifecycle](documentation/developer/architecture.md): Clean Architecture layering and database connection lifecycle pattern.
-*   [Data Flow & State Lifecycle](documentation/developer/data_flow_and_state.md): Reactive reads, imperative writes, subscription cancellation, and UI concurrency guards.
+- [Developer Overview](documentation/developer/overview.md)
+- [Application Architecture](documentation/developer/architecture.md)
+- [Data Flow and State Management](documentation/developer/data_flow_and_state.md)
+- [Smart Features](documentation/features/overview.md)
+- [AI Meal Validation](documentation/features/byok_ai_validation.md)
+- [Complete Documentation](documentation/README.md)
 
-### Advanced Features & Algorithmic Transparency
-*   [Smart Features Overview](documentation/features/overview.md): Overview of algorithmic features and architectural privacy invariants.
-*   [Bayesian TDEE Estimator](documentation/features/bayesian_tdee_estimator.md): Comprehensive mathematical and statistical formulation of the Kalman filter-based adaptive energy expenditure engine.
-*   [BYOK AI Meal Validation](documentation/features/byok_ai_validation.md): AI meal capture pipeline details, fuzzy validation scoring, and the 3-pass self-repair verification loop.
-*   [**Native Health Sync & Export**](documentation/features/health_sync_export.md): Bidirectional vital synchronization (Steps, Sleep), outbound manual log export pipelines, SQLite-backed idempotency tracking, and fault-tolerance patterns.
+## Original Project & Attribution
 
-For the full interlinked documentation map, see the main [Documentation Entry Point](documentation/README.md).
+FitAlgo is based on **Train Libre**, an existing open-source fitness tracking application.
 
-## Roadmap
+**Original repository:**  
+https://github.com/rfivesix/train-libre
 
-The long-term vision, future modules, and planned features are maintained in the [ROADMAP.md](ROADMAP.md) file.
+I have customized the original application according to my personal preferences, branding, and academic requirements, and republished this modified version on GitHub for educational and portfolio purposes.
 
-## Star history
-<p align="center">
-  <a href="https://star-history.com/#rfivesix/fitalgo&dark">
-    <img src="https://api.star-history.com/svg?repos=rfivesix/fitalgo&theme=dark" alt="Star History Chart" width="100%" max-width="600px">
-  </a>
-</p>
+The underlying application, architecture, and original features are credited to the original developers and contributors of Train Libre.
 
-## Credits
+FitAlgo is an independent customization and is not an official release of Train Libre.
 
-- **[Open Food Facts](https://openfoodfacts.org/)** for food database coverage.
-- **[wger](https://github.com/wger-project/wger)** for the workout database foundation.
+### Additional Credits
+
+- [Open Food Facts](https://openfoodfacts.org/) — Food database coverage.
+- [wger](https://github.com/wger-project/wger) — Exercise database foundation.
+- All original open-source contributors.
 
 ## License
 
-[GPL-3.0](LICENSE)
+This project is distributed under the GNU General Public License v3.0 (GPL-3.0).
+
+Original copyright notices and applicable licensing terms remain in effect.
+
+See the [LICENSE](LICENSE) file for full details.
+
+## Maintainer
+
+**Sheikh Farhan**
+
+Diploma in Information Technology  
+Government Polytechnic, Palanpur  
+Gujarat Technological University
+
+[GitHub Profile](https://github.com/sheikhmofarhan)
+
+---
+
+Customized for learning, academic development, and personal portfolio purposes.
