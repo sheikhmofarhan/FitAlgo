@@ -1,0 +1,1283 @@
+// lib/screens/onboarding_screen.dart
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import '../../../util/design_constants.dart';
+
+import 'package:file_picker/file_picker.dart';
+import 'package:provider/provider.dart';
+import '../../../core/infrastructure/backup_manager.dart';
+import '../../../core/infrastructure/basis_data_manager.dart';
+import '../../../data/database_helper.dart';
+import '../../../generated/app_localizations.dart';
+import '../../app/presentation/main_screen.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import '../../nutrition_recommendation/data/recommendation_service.dart';
+import '../../nutrition_recommendation/presentation/body_fat_guidance_sheet.dart';
+import '../../nutrition_recommendation/domain/goal_models.dart';
+import '../../nutrition_recommendation/domain/recommendation_models.dart';
+import '../../../services/app_tour_service.dart';
+import '../../../services/unit_service.dart';
+import '../../../services/profile_service.dart';
+import '../../profile/domain/repositories/profile_repository.dart';
+import '../../profile/domain/models/user_gender.dart';
+import '../../app/presentation/widgets/glass_bottom_menu.dart';
+import '../../settings/presentation/ai_settings_screen.dart';
+import '../../settings/presentation/pulse_settings_screen.dart';
+import '../../settings/presentation/sleep_settings_screen.dart';
+import '../../settings/presentation/steps_settings_screen.dart';
+import 'widgets/welcome_slide.dart';
+import 'widgets/profile_slide.dart';
+import 'widgets/adaptive_goal_slide.dart';
+import 'widgets/region_selection_slide.dart';
+import '../../../services/off_catalog_country_service.dart';
+import '../../../config/app_data_sources.dart';
+import 'dart:io';
+import 'package:flutter_lucide/flutter_lucide.dart';
+import '../../../widgets/common/summary_card.dart';
+import '../../../widgets/common/algorithm_info_sheet.dart';
+
+/// The initial setup flow for new users.
+///
+/// Collects user profile data (name, DOB, anthropometrics) and initial
+/// nutrition/health goals to populate the database and preferences.
+class OnboardingScreen extends StatefulWidget {
+  final AdaptiveNutritionRecommendationService? recommendationService;
+  final DatabaseHelper? databaseHelper;
+
+  const OnboardingScreen({
+    super.key,
+    this.recommendationService,
+    this.databaseHelper,
+  });
+
+  @override
+  State<OnboardingScreen> createState() => _OnboardingScreenState();
+}
+
+class _OnboardingScreenState extends State<OnboardingScreen> {
+  static const int _regionSelectionPageIndex = 1;
+  static const int _profilePageIndex = 2;
+  static const int _measurementsPageIndex = 3;
+  static const int _adaptiveGoalPageIndex = 4;
+  static const int _pageCount = 7;
+  static const int _lastPageIndex = _pageCount - 1;
+
+  String? _heightError;
+  String? _dobError;
+  String? _genderError;
+  String? _weightError;
+
+  String? _heightWarning;
+  String? _weightWarning;
+
+  String? _lastWarnedHeightValue;
+  String? _lastWarnedWeightValue;
+
+  OffCatalogCountry _selectedOffCountry = OffCatalogCountry.de;
+  final PageController _pageController = PageController();
+  int _currentPage = 0;
+  bool _isRestoring = false;
+  bool _isGeneratingOnboardingRecommendation = false;
+  Future<void>? _onboardingRecommendationFuture;
+
+  late final AdaptiveNutritionRecommendationService _recommendationService;
+  late final DatabaseHelper _databaseHelper;
+  BodyweightGoal _selectedGoal = BodyweightGoal.maintainWeight;
+  double _selectedTargetRateKgPerWeek = WeeklyTargetRateCatalog.defaultForGoal(
+    BodyweightGoal.maintainWeight,
+  ).kgPerWeek;
+  NutritionRecommendation? _onboardingRecommendation;
+
+  // --- CONTROLLER ---
+  final TextEditingController _nameController = TextEditingController();
+  DateTime? _selectedDate;
+  final TextEditingController _heightController = TextEditingController();
+  String? _selectedGender = 'male';
+  final TextEditingController _bodyFatPercentController =
+      TextEditingController();
+  PriorActivityLevel _selectedPriorActivityLevel =
+      PriorActivityLevelCatalog.defaultLevel;
+  ExtraCardioHoursOption _selectedExtraCardioHoursOption =
+      ExtraCardioHoursCatalog.defaultOption;
+
+  final TextEditingController _weightController = TextEditingController();
+
+  final TextEditingController _calController = TextEditingController(
+    text: '2500',
+  );
+  final TextEditingController _protController = TextEditingController(
+    text: '180',
+  );
+  final TextEditingController _carbController = TextEditingController(
+    text: '250',
+  );
+  final TextEditingController _fatController = TextEditingController(
+    text: '80',
+  );
+  final TextEditingController _waterController = TextEditingController(
+    text: '4500',
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    _databaseHelper = widget.databaseHelper ?? DatabaseHelper.instance;
+    _recommendationService = widget.recommendationService ??
+        AdaptiveNutritionRecommendationService(databaseHelper: _databaseHelper);
+    _loadAdaptiveGoalSettings();
+    _initSelectedCountry();
+
+    _heightController.addListener(() {
+      if (_heightError != null || _heightWarning != null) {
+        setState(() {
+          _heightError = null;
+          _heightWarning = null;
+        });
+      }
+    });
+    _weightController.addListener(() {
+      if (_weightError != null || _weightWarning != null) {
+        setState(() {
+          _weightError = null;
+          _weightWarning = null;
+        });
+      }
+    });
+  }
+
+  Future<void> _initSelectedCountry() async {
+    final active = await OffCatalogCountryService.readActiveCountry();
+    final prefs = await SharedPreferences.getInstance();
+    if (!prefs.containsKey(OffCatalogCountryService.preferenceKey)) {
+      final detected = _detectDeviceCountry();
+      setState(() {
+        _selectedOffCountry = detected;
+      });
+    } else {
+      setState(() {
+        _selectedOffCountry = active;
+      });
+    }
+  }
+
+  OffCatalogCountry _detectDeviceCountry() {
+    try {
+      final locale = (!kIsWeb ? Platform.localeName : 'en_US').toLowerCase();
+      final parts = locale.split(RegExp('[_-]'));
+      if (parts.length > 1) {
+        final countryPart = parts[1];
+        final code = countryPart == 'gb' ? 'uk' : countryPart;
+        for (final c in AppDataSources.supportedOffCatalogCountries) {
+          if (c.code == code) {
+            return c;
+          }
+        }
+      }
+      final langPart = parts.first;
+      for (final c in AppDataSources.supportedOffCatalogCountries) {
+        if (c.code == langPart) {
+          return c;
+        }
+      }
+    } catch (_) {}
+    return AppDataSources.defaultOffCatalogCountry;
+  }
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    _nameController.dispose();
+    _heightController.dispose();
+    _bodyFatPercentController.dispose();
+    _weightController.dispose();
+    _calController.dispose();
+    _protController.dispose();
+    _carbController.dispose();
+    _fatController.dispose();
+    _waterController.dispose();
+    super.dispose();
+  }
+
+  // --- LOGIC ---
+
+  UnitService get _unitService => context.read<UnitService>();
+
+  // lib/screens/onboarding_screen.dart
+
+  Future<void> _loadAdaptiveGoalSettings() async {
+    final goal = await _recommendationService.getGoal();
+    final rate = await _recommendationService.getTargetRateKgPerWeek();
+    final priorActivityLevel =
+        await _recommendationService.getPriorActivityLevel();
+    final extraCardioHoursOption =
+        await _recommendationService.getExtraCardioHoursOption();
+    if (!mounted) return;
+    setState(() {
+      _selectedGoal = goal;
+      _selectedTargetRateKgPerWeek = WeeklyTargetRateCatalog.coerceTargetRate(
+        goal: goal,
+        kgPerWeek: rate,
+      );
+      _selectedPriorActivityLevel = priorActivityLevel;
+      _selectedExtraCardioHoursOption = extraCardioHoursOption;
+    });
+  }
+
+  Future<void> _refreshOnboardingRecommendationPreview() async {
+    if (_isGeneratingOnboardingRecommendation &&
+        _onboardingRecommendationFuture != null) {
+      return _onboardingRecommendationFuture!;
+    }
+
+    _onboardingRecommendationFuture = _performRefreshOnboardingRecommendation();
+    return _onboardingRecommendationFuture!;
+  }
+
+  Future<void> _performRefreshOnboardingRecommendation() async {
+    setState(() => _isGeneratingOnboardingRecommendation = true);
+
+    final unitService = _unitService;
+    final weightInput = double.tryParse(
+      _weightController.text.replaceAll(',', '.'),
+    );
+    final heightInput = double.tryParse(
+      _heightController.text.replaceAll(',', '.'),
+    );
+    final weight = weightInput == null
+        ? null
+        : unitService.convertToMetric(weightInput, UnitDimension.weight);
+    final height = heightInput == null
+        ? null
+        : unitService
+            .convertToMetric(heightInput, UnitDimension.height)
+            .round();
+    final bodyFatPercent =
+        double.tryParse(_bodyFatPercentController.text.replaceAll(',', '.'));
+    try {
+      final preview =
+          await _recommendationService.generateOnboardingRecommendationPreview(
+        goal: _selectedGoal,
+        targetRateKgPerWeek: _selectedTargetRateKgPerWeek,
+        weightKg: weight,
+        heightCm: height,
+        birthday: _selectedDate,
+        gender: _selectedGender,
+        bodyFatPercent: bodyFatPercent,
+        declaredActivityLevel: _selectedPriorActivityLevel,
+        extraCardioHoursOption: _selectedExtraCardioHoursOption,
+        persistGenerated: false,
+        markAsApplied: false,
+      );
+
+      if (!mounted) return;
+      setState(() {
+        _onboardingRecommendation = preview.recommendation;
+      });
+    } catch (e) {
+      debugPrint('Error refreshing onboarding recommendation: $e');
+    } finally {
+      if (mounted) {
+        setState(() => _isGeneratingOnboardingRecommendation = false);
+      }
+    }
+  }
+
+  void _applyOnboardingRecommendationToGoals() {
+    final recommendation = _onboardingRecommendation;
+    if (recommendation == null) return;
+
+    final unitService = _unitService;
+    final weightInput = double.tryParse(
+      _weightController.text.replaceAll(',', '.'),
+    );
+    final weightKg = weightInput == null
+        ? null
+        : unitService.convertToMetric(weightInput, UnitDimension.weight);
+
+    setState(() {
+      _calController.text = recommendation.recommendedCalories.toString();
+      _protController.text = recommendation.recommendedProteinGrams.toString();
+      _carbController.text = recommendation.recommendedCarbsGrams.toString();
+      _fatController.text = recommendation.recommendedFatGrams.toString();
+
+      if (weightKg != null) {
+        final waterMl = (weightKg / 20.0) * 1000.0;
+        final displayWater = unitService.convertDisplayValue(
+          waterMl,
+          UnitDimension.liquid,
+        );
+        _waterController.text = displayWater.round().toString();
+      }
+    });
+  }
+
+  bool _activeGoalInputsMatchRecommendation(
+      NutritionRecommendation recommendation) {
+    return (int.tryParse(_calController.text) ?? -1) ==
+            recommendation.recommendedCalories &&
+        (int.tryParse(_protController.text) ?? -1) ==
+            recommendation.recommendedProteinGrams &&
+        (int.tryParse(_carbController.text) ?? -1) ==
+            recommendation.recommendedCarbsGrams &&
+        (int.tryParse(_fatController.text) ?? -1) ==
+            recommendation.recommendedFatGrams;
+  }
+
+  Future<void> _finishOnboarding() async {
+    final db = _databaseHelper;
+    final prefs = await SharedPreferences.getInstance();
+    final unitService = _unitService;
+
+    final int calories = int.tryParse(_calController.text) ?? 2500;
+    final int protein = int.tryParse(_protController.text) ?? 180;
+    final int carbs = int.tryParse(_carbController.text) ?? 250;
+    final int fat = int.tryParse(_fatController.text) ?? 80;
+    final double? waterInput = double.tryParse(
+      _waterController.text.replaceAll(',', '.'),
+    );
+    final double? heightInput = double.tryParse(
+      _heightController.text.replaceAll(',', '.'),
+    );
+    final double? weightInput = double.tryParse(
+      _weightController.text.replaceAll(',', '.'),
+    );
+    final double? bodyFatPercent = double.tryParse(
+      _bodyFatPercentController.text.replaceAll(',', '.'),
+    );
+    final int? height = heightInput == null
+        ? null
+        : unitService
+            .convertToMetric(heightInput, UnitDimension.height)
+            .round();
+    final double? weight = weightInput == null
+        ? null
+        : unitService.convertToMetric(weightInput, UnitDimension.weight);
+
+    final int water = waterInput == null
+        ? (weight != null ? ((weight / 20.0) * 1000.0).round() : 3000)
+        : unitService.convertToMetric(waterInput, UnitDimension.liquid).round();
+
+    try {
+      NutritionRecommendation? onboardingRecommendation = _onboardingRecommendation;
+      try {
+        onboardingRecommendation ??= await _recommendationService.generateOnboardingRecommendation(
+          goal: _selectedGoal,
+          targetRateKgPerWeek: _selectedTargetRateKgPerWeek,
+          weightKg: weight,
+          heightCm: height,
+          birthday: _selectedDate,
+          gender: _selectedGender,
+          bodyFatPercent: bodyFatPercent,
+          declaredActivityLevel: _selectedPriorActivityLevel,
+          extraCardioHoursOption: _selectedExtraCardioHoursOption,
+          persistGenerated: false,
+          markAsApplied: false,
+        );
+      } catch (e) {
+        debugPrint('[Onboarding] Recommendation generation warning: $e');
+      }
+
+      // 1. Save profile (DB)
+      try {
+        await db.saveUserProfile(
+          name: _nameController.text.trim(),
+          birthday: _selectedDate,
+          height: height,
+          gender: _selectedGender,
+        );
+      } catch (e) {
+        debugPrint('[Onboarding] saveUserProfile warning: $e');
+      }
+
+      if (_selectedGender != null && mounted) {
+        try {
+          await context.read<ProfileService>().updateGender(
+                UserGender.fromString(_selectedGender),
+                context.read<IProfileRepository>(),
+              );
+        } catch (_) {}
+      }
+
+      // Also cache height briefly in prefs for GoalsScreen fallback (optional).
+      if (height != null) await prefs.setInt('userHeight', height);
+
+      // 2. Startgewicht (DB)
+      if (weight != null) {
+        try {
+          await db.saveInitialWeight(weight);
+        } catch (_) {}
+      }
+      if (bodyFatPercent != null && bodyFatPercent > 0 && bodyFatPercent <= 100) {
+        try {
+          await db.saveInitialBodyFatPercentage(bodyFatPercent);
+        } catch (_) {}
+      }
+
+      try {
+        await _recommendationService.saveGoalAndTargetRate(
+          goal: _selectedGoal,
+          targetRateKgPerWeek: _selectedTargetRateKgPerWeek,
+        );
+        await _recommendationService.savePriorActivityLevel(
+          _selectedPriorActivityLevel,
+        );
+        await _recommendationService.saveExtraCardioHoursOption(
+          _selectedExtraCardioHoursOption,
+        );
+
+        if (onboardingRecommendation != null) {
+          await _recommendationService.persistGeneratedRecommendation(
+            recommendation: onboardingRecommendation,
+            markAsApplied: _activeGoalInputsMatchRecommendation(
+              onboardingRecommendation,
+            ),
+          );
+        }
+      } catch (_) {}
+
+      // 3. Save goals (DB - this is now the source for everything).
+      try {
+        await db.saveUserGoals(
+          calories: calories,
+          protein: protein,
+          carbs: carbs,
+          fat: fat,
+          water: water,
+          steps: 8000,
+        );
+      } catch (_) {}
+
+      // 4. Store default extra values (sugar/fiber/salt) in prefs because they are not in the DB schema yet.
+      if (prefs.getInt('targetSugar') == null) {
+        await prefs.setInt('targetSugar', 50);
+      }
+      if (prefs.getInt('targetFiber') == null) {
+        await prefs.setInt('targetFiber', 30);
+      }
+      if (prefs.getInt('targetSalt') == null) await prefs.setInt('targetSalt', 6);
+
+      // 5. Fertig markieren
+      await prefs.setBool('hasSeenOnboarding', true);
+      try {
+        await AppTourService.instance.queuePostOnboardingOffer();
+      } catch (_) {}
+    } catch (e, stack) {
+      debugPrint('[Onboarding] Error during _finishOnboarding: $e\n$stack');
+      await prefs.setBool('hasSeenOnboarding', true);
+    }
+
+    if (!mounted) return;
+    Navigator.of(context).pushAndRemoveUntil(
+      MaterialPageRoute(builder: (_) => const MainScreen()),
+      (route) => false,
+    );
+  }
+
+  /// Lets the user pick a backup JSON file and import it, skipping onboarding.
+  Future<void> _restoreFromBackup() async {
+    final l10n = AppLocalizations.of(context)!;
+
+    final wgerInitialized =
+        await BasisDataManager.instance.isExerciseCatalogInitialized();
+
+    if (!wgerInitialized) {
+      if (!mounted) return;
+      await BasisDataManager.instance
+          .promptOffDatabaseDownloadIfFirstTime(context);
+      return;
+    }
+
+    final result = await FilePicker.pickFiles(
+      type: FileType.custom,
+      allowedExtensions: ['json'],
+    );
+    if (result == null || result.files.single.path == null) return;
+
+    setState(() => _isRestoring = true);
+    final filePath = result.files.single.path!;
+
+    bool success = await BackupManager.instance.importFullBackupAuto(filePath);
+
+    // If plain import failed, the file might be encrypted — ask for password.
+    if (!success && mounted) {
+      final pw = await _askRestorePassword(l10n);
+      if (pw != null) {
+        success = await BackupManager.instance.importFullBackupAuto(
+          filePath,
+          passphrase: pw,
+        );
+      }
+    }
+
+    if (!mounted) return;
+    setState(() => _isRestoring = false);
+
+    if (success) {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool('hasSeenOnboarding', true);
+      await AppTourService.instance.queuePostOnboardingOffer();
+
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.onboardingRestoreSuccess)));
+      Navigator.of(context).pushAndRemoveUntil(
+        MaterialPageRoute(builder: (_) => const MainScreen()),
+        (route) => false,
+      );
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(l10n.onboardingRestoreFailed),
+          backgroundColor: Theme.of(context).colorScheme.error,
+        ),
+      );
+    }
+  }
+
+  Future<String?> _askRestorePassword(AppLocalizations l10n) async {
+    final controller = TextEditingController();
+    return showGlassBottomMenu<String?>(
+      context: context,
+      title: l10n.dialogEnterPasswordImport,
+      contentBuilder: (ctx, close) => Column(
+        key: const Key('onboarding_restore_password_sheet'),
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          TextField(
+            controller: controller,
+            obscureText: true,
+            decoration: InputDecoration(labelText: l10n.passwordLabel),
+          ),
+          const SizedBox(height: DesignConstants.spacingM),
+          Row(
+            children: [
+              Expanded(
+                child: OutlinedButton(
+                  onPressed: () => Navigator.of(ctx).pop(null),
+                  child: Text(l10n.cancel),
+                ),
+              ),
+              const SizedBox(width: DesignConstants.spacingM),
+              Expanded(
+                child: FilledButton(
+                  onPressed: () =>
+                      Navigator.of(ctx).pop(controller.text.trim()),
+                  child: Text(l10n.onboardingNext),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _nextPage() async {
+    final l10n = AppLocalizations.of(context)!;
+    if (_currentPage == _regionSelectionPageIndex) {
+      await OffCatalogCountryService.writeActiveCountry(_selectedOffCountry);
+      if (mounted) {
+        final isTesting = !kIsWeb && Platform.environment.containsKey('FLUTTER_TEST');
+        if (!isTesting && !kIsWeb) {
+          await BasisDataManager.instance
+              .promptOffDatabaseDownloadIfFirstTime(context);
+        }
+      }
+    }
+
+    if (_currentPage == _profilePageIndex) {
+      if (_nameController.text.trim().isEmpty) return;
+
+      bool hasProfileErrors = false;
+      _dobError = null;
+      _genderError = null;
+      _heightError = null;
+
+      if (_selectedDate == null) {
+        _dobError = l10n.onboardingFieldCannotBeEmpty;
+        hasProfileErrors = true;
+      }
+      if (_selectedGender == null) {
+        _genderError = l10n.onboardingFieldCannotBeEmpty;
+        hasProfileErrors = true;
+      }
+      if (_heightController.text.trim().isEmpty) {
+        _heightError = l10n.onboardingFieldCannotBeEmpty;
+        hasProfileErrors = true;
+        _heightWarning = null;
+        _lastWarnedHeightValue = null;
+      }
+
+      if (hasProfileErrors) {
+        setState(() {});
+        return;
+      }
+
+      final heightInput =
+          double.tryParse(_heightController.text.replaceAll(',', '.'));
+      if (heightInput != null) {
+        final heightCm =
+            _unitService.convertToMetric(heightInput, UnitDimension.height);
+        if (heightCm < 100 || heightCm > 250) {
+          if (_lastWarnedHeightValue != _heightController.text) {
+            setState(() {
+              _heightWarning = l10n.onboardingPhysiologicalRangeWarning;
+              _lastWarnedHeightValue = _heightController.text;
+            });
+            return;
+          }
+        } else {
+          _heightWarning = null;
+          _lastWarnedHeightValue = null;
+        }
+      } else {
+        _heightWarning = null;
+        _lastWarnedHeightValue = null;
+      }
+    }
+
+    if (_currentPage == _measurementsPageIndex) {
+      final weightText = _weightController.text.trim();
+      if (weightText.isEmpty) {
+        setState(() {
+          _weightError = l10n.onboardingFieldCannotBeEmpty;
+          _weightWarning = null;
+          _lastWarnedWeightValue = null;
+        });
+        return;
+      } else {
+        _weightError = null;
+      }
+
+      final weightInput = double.tryParse(weightText.replaceAll(',', '.'));
+      if (weightInput != null) {
+        final weightKg =
+            _unitService.convertToMetric(weightInput, UnitDimension.weight);
+        if (weightKg < 35 || weightKg > 250) {
+          if (_lastWarnedWeightValue != _weightController.text) {
+            setState(() {
+              _weightWarning = l10n.onboardingPhysiologicalRangeWarning;
+              _lastWarnedWeightValue = _weightController.text;
+            });
+            return;
+          }
+        } else {
+          _weightWarning = null;
+          _lastWarnedWeightValue = null;
+        }
+      } else {
+        _weightWarning = null;
+        _lastWarnedWeightValue = null;
+      }
+    }
+
+    if (_currentPage == _adaptiveGoalPageIndex) {
+      // Ensure we have a recommendation and apply it automatically.
+      await _refreshOnboardingRecommendationPreview();
+      _applyOnboardingRecommendationToGoals();
+    }
+
+    if (_currentPage < _lastPageIndex) {
+      _pageController.animateToPage(
+        _currentPage + 1,
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeInOut,
+      );
+    } else {
+      _finishOnboarding();
+    }
+  }
+
+  void _prevPage() {
+    if (_currentPage > 0) {
+      _pageController.animateToPage(
+        _currentPage - 1,
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeInOut,
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+
+    return Scaffold(
+      backgroundColor: theme.scaffoldBackgroundColor,
+      body: SafeArea(
+        child: Column(
+          children: [
+            LinearProgressIndicator(
+              value: (_currentPage + 1) / _pageCount,
+              backgroundColor: theme.colorScheme.surfaceContainerHighest,
+              valueColor: AlwaysStoppedAnimation<Color>(
+                theme.colorScheme.primary,
+              ),
+              minHeight: 4,
+            ),
+            Expanded(
+              child: PageView(
+                controller: _pageController,
+                physics: const NeverScrollableScrollPhysics(),
+                onPageChanged: (i) {
+                  setState(() => _currentPage = i);
+                  if (i == _adaptiveGoalPageIndex) {
+                    _refreshOnboardingRecommendationPreview();
+                  }
+                },
+                children: [
+                  WelcomeSlide(
+                    isRestoring: _isRestoring,
+                    onContinue: _nextPage,
+                    onRestore: _restoreFromBackup,
+                  ),
+                  RegionSelectionSlide(
+                    selectedCountry: _selectedOffCountry,
+                    onSelectCountry: (country) {
+                      setState(() {
+                        _selectedOffCountry = country;
+                      });
+                    },
+                  ),
+                  ProfileSlide(
+                    nameController: _nameController,
+                    selectedDate: _selectedDate,
+                    heightController: _heightController,
+                    selectedGender: _selectedGender,
+                    heightError: _heightError,
+                    heightWarning: _heightWarning,
+                    dobError: _dobError,
+                    genderError: _genderError,
+                    onSelectDate: (picked) {
+                      setState(() {
+                        _selectedDate = picked;
+                        _dobError = null;
+                      });
+                      if (_currentPage >= _adaptiveGoalPageIndex) {
+                        _refreshOnboardingRecommendationPreview();
+                      }
+                    },
+                    onSelectGender: (val) {
+                      setState(() {
+                        _selectedGender = val;
+                        _genderError = null;
+                      });
+                    },
+                  ),
+                  _OnboardingMeasurementsStep(
+                    weightController: _weightController,
+                    bodyFatPercentController: _bodyFatPercentController,
+                    onBodyFatChanged: (_) {
+                      if (_currentPage >= _adaptiveGoalPageIndex) {
+                        _refreshOnboardingRecommendationPreview();
+                      }
+                    },
+                    onOpenBodyFatHelp: _openBodyFatHelperEntryPoint,
+                    weightError: _weightError,
+                    weightWarning: _weightWarning,
+                  ),
+                  AdaptiveGoalSlide(
+                    selectedGoal: _selectedGoal,
+                    selectedPriorActivityLevel: _selectedPriorActivityLevel,
+                    selectedExtraCardioHoursOption:
+                        _selectedExtraCardioHoursOption,
+                    selectedTargetRateKgPerWeek: _selectedTargetRateKgPerWeek,
+                    onGoalChanged: (goal) {
+                      setState(() {
+                        _selectedGoal = goal;
+                        _selectedTargetRateKgPerWeek =
+                            WeeklyTargetRateCatalog.defaultForGoal(goal)
+                                .kgPerWeek;
+                      });
+                      _refreshOnboardingRecommendationPreview();
+                    },
+                    onPriorActivityLevelChanged: (level) {
+                      setState(() {
+                        _selectedPriorActivityLevel = level;
+                      });
+                      _refreshOnboardingRecommendationPreview();
+                    },
+                    onExtraCardioHoursOptionChanged: (option) {
+                      setState(() {
+                        _selectedExtraCardioHoursOption = option;
+                      });
+                      _refreshOnboardingRecommendationPreview();
+                    },
+                    onTargetRateKgPerWeekChanged: (rate) {
+                      setState(() {
+                        _selectedTargetRateKgPerWeek = rate;
+                      });
+                      _refreshOnboardingRecommendationPreview();
+                    },
+                  ),
+                  _OnboardingNutritionStep(
+                    calController: _calController,
+                    protController: _protController,
+                    carbController: _carbController,
+                    fatController: _fatController,
+                    waterController: _waterController,
+                  ),
+                  _OnboardingAiHealthStep(
+                    onOpenAiSettings: _openAiSettings,
+                    onOpenStepsSettings: _openStepsSettings,
+                    onOpenSleepSettings: _openSleepSettings,
+                    onOpenPulseSettings: _openPulseSettings,
+                  ),
+                ],
+              ),
+            ),
+            // Hide bottom nav on the welcome page (page 0) — it has its own buttons.
+            if (_currentPage > 0)
+              Padding(
+                padding: const EdgeInsets.all(DesignConstants.spacingXL),
+                child: Row(
+                  children: [
+                    IconButton.filledTonal(
+                      onPressed: _prevPage,
+                      icon: const Icon(LucideIcons.arrow_left),
+                    ),
+                    const Spacer(),
+                    ElevatedButton(
+                      key: const Key('onboarding_bottom_next_button'),
+                      onPressed: _isGeneratingOnboardingRecommendation
+                          ? null
+                          : _nextPage,
+                      style: ElevatedButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: DesignConstants.spacingXXL,
+                          vertical: DesignConstants.spacingL,
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                      ),
+                      child: _isGeneratingOnboardingRecommendation &&
+                              _currentPage == _adaptiveGoalPageIndex
+                          ? const SizedBox(
+                              height: 20,
+                              width: 20,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                              ),
+                            )
+                          : Text(
+                              _currentPage == _lastPageIndex
+                                  ? l10n.onboardingFinish.toUpperCase()
+                                  : l10n.onboardingNext.toUpperCase(),
+                              style:
+                                  const TextStyle(fontWeight: FontWeight.bold),
+                            ),
+                    ),
+                  ],
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _openBodyFatHelperEntryPoint() async {
+    await showBodyFatGuidanceSheet(context);
+  }
+
+  Future<void> _openAiSettings() {
+    return Navigator.of(context).push<void>(
+      MaterialPageRoute(builder: (_) => const AiSettingsScreen()),
+    );
+  }
+
+  Future<void> _openStepsSettings() {
+    return Navigator.of(context).push<void>(
+      MaterialPageRoute(builder: (_) => const StepsSettingsScreen()),
+    );
+  }
+
+  Future<void> _openSleepSettings() {
+    return Navigator.of(context).push<void>(
+      MaterialPageRoute(builder: (_) => const SleepSettingsScreen()),
+    );
+  }
+
+  Future<void> _openPulseSettings() {
+    return Navigator.of(context).push<void>(
+      MaterialPageRoute(builder: (_) => const PulseSettingsScreen()),
+    );
+  }
+}
+
+class _OnboardingMeasurementsStep extends StatelessWidget {
+  const _OnboardingMeasurementsStep({
+    required this.weightController,
+    required this.bodyFatPercentController,
+    required this.onBodyFatChanged,
+    required this.onOpenBodyFatHelp,
+    this.weightError,
+    this.weightWarning,
+  });
+
+  final TextEditingController weightController;
+  final TextEditingController bodyFatPercentController;
+  final ValueChanged<String> onBodyFatChanged;
+  final VoidCallback onOpenBodyFatHelp;
+  final String? weightError;
+  final String? weightWarning;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final unitService = context.watch<UnitService>();
+    final weightSuffix = unitService.suffixFor(UnitDimension.weight);
+
+    return SingleChildScrollView(
+      key: const Key('onboarding_measurements_page'),
+      padding: const EdgeInsets.all(DesignConstants.spacingXL),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const SizedBox(height: DesignConstants.spacingM),
+          Text(
+            l10n.onboardingMeasurementsTitle,
+            style: theme.textTheme.headlineSmall?.copyWith(
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const SizedBox(height: DesignConstants.spacingS),
+          Text(
+            l10n.onboardingMeasurementsSubtitle,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+          const SizedBox(height: 28),
+          TextField(
+            key: const Key('onboarding_weight_text_field'),
+            controller: weightController,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            decoration: InputDecoration(
+              labelText: '${l10n.onboardingWeightTitle} ($weightSuffix)',
+              suffixText: weightSuffix,
+              border: OutlineInputBorder(
+                borderRadius:
+                    BorderRadius.circular(DesignConstants.borderRadiusM),
+              ),
+              errorText: weightError,
+            ),
+          ),
+          if (weightWarning != null) ...[
+            const SizedBox(height: 4),
+            Text(
+              weightWarning!,
+              style: TextStyle(
+                color: Colors.orange.shade800,
+                fontSize: 12,
+              ),
+            ),
+          ],
+          const SizedBox(height: 18),
+          TextField(
+            key: const Key('onboarding_body_fat_text_field'),
+            controller: bodyFatPercentController,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            onChanged: onBodyFatChanged,
+            decoration: InputDecoration(
+              labelText: l10n.onboardingBodyFatOptionalLabel,
+              suffixText: '%',
+              border: OutlineInputBorder(
+                borderRadius:
+                    BorderRadius.circular(DesignConstants.borderRadiusM),
+              ),
+            ),
+          ),
+          const SizedBox(height: DesignConstants.spacingS),
+          Text(
+            l10n.onboardingBodyFatOptionalHelper,
+            key: const Key('onboarding_body_fat_helper_text'),
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton(
+              key: const Key('onboarding_body_fat_help_button'),
+              onPressed: onOpenBodyFatHelp,
+              child: Text(l10n.onboardingBodyFatHelpAction),
+            ),
+          ),
+          const SizedBox(height: DesignConstants.spacingXL),
+          _OnboardingInfoBox(text: l10n.onboardingMeasurementsDisclaimer),
+        ],
+      ),
+    );
+  }
+}
+
+class _OnboardingNutritionStep extends StatelessWidget {
+  const _OnboardingNutritionStep({
+    required this.calController,
+    required this.protController,
+    required this.carbController,
+    required this.fatController,
+    required this.waterController,
+  });
+
+  final TextEditingController calController;
+  final TextEditingController protController;
+  final TextEditingController carbController;
+  final TextEditingController fatController;
+  final TextEditingController waterController;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final liquidSuffix = context.watch<UnitService>().suffixFor(
+          UnitDimension.liquid,
+        );
+
+    return SingleChildScrollView(
+      key: const Key('onboarding_nutrition_page'),
+      padding: const EdgeInsets.all(DesignConstants.spacingXL),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const SizedBox(height: DesignConstants.spacingM),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Expanded(
+                child: Text(
+                  l10n.onboardingGoalsTitle,
+                  style: theme.textTheme.headlineSmall?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+              AlgorithmInfoButton(
+                title: l10n.infoTdeeTitle,
+                explanation: l10n.infoTdeeExplanation,
+                keyPoints: l10n.infoTdeeKeyPoints.split('\n'),
+                technicalTitle: l10n.infoTdeeTechnicalTitle,
+                technicalExplanation: l10n.infoTdeeTechnicalExplanation,
+                markdownAssetPath:
+                    'documentation/features/bayesian_tdee_estimator.md',
+                citationUrl:
+                    'https://rfivesix.github.io/fitalgo/adaptive-nutrition/#evidence',
+              ),
+            ],
+          ),
+          const SizedBox(height: DesignConstants.spacingS),
+          Text(
+            l10n.onboardingGoalsSubtitle,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+          const SizedBox(height: DesignConstants.spacingXL),
+          _OnboardingNumberField(
+            controller: calController,
+            label: l10n.onboardingGoalCalories,
+            suffix: l10n.unit_kcal,
+          ),
+          const SizedBox(height: 14),
+          _OnboardingNumberField(
+            controller: protController,
+            label: l10n.onboardingGoalProtein,
+            suffix: l10n.unit_grams,
+          ),
+          const SizedBox(height: 14),
+          _OnboardingNumberField(
+            controller: carbController,
+            label: l10n.onboardingGoalCarbs,
+            suffix: l10n.unit_grams,
+          ),
+          const SizedBox(height: 14),
+          _OnboardingNumberField(
+            controller: fatController,
+            label: l10n.onboardingGoalFat,
+            suffix: l10n.unit_grams,
+          ),
+          const SizedBox(height: 14),
+          _OnboardingNumberField(
+            controller: waterController,
+            label: l10n.onboardingWaterNeedLabel(liquidSuffix),
+            suffix: liquidSuffix,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _OnboardingNumberField extends StatelessWidget {
+  const _OnboardingNumberField({
+    required this.controller,
+    required this.label,
+    required this.suffix,
+  });
+
+  final TextEditingController controller;
+  final String label;
+  final String suffix;
+
+  @override
+  Widget build(BuildContext context) {
+    return TextField(
+      controller: controller,
+      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+      decoration: InputDecoration(
+        labelText: label,
+        suffixText: suffix,
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(DesignConstants.borderRadiusM),
+        ),
+      ),
+    );
+  }
+}
+
+class _OnboardingInfoBox extends StatelessWidget {
+  const _OnboardingInfoBox({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color:
+            theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.45),
+        borderRadius: BorderRadius.circular(DesignConstants.borderRadiusM),
+      ),
+      child: Text(
+        text,
+        style: theme.textTheme.bodySmall?.copyWith(
+          color: theme.colorScheme.onSurfaceVariant,
+          height: 1.35,
+        ),
+      ),
+    );
+  }
+}
+
+class _OnboardingAiHealthStep extends StatelessWidget {
+  const _OnboardingAiHealthStep({
+    required this.onOpenAiSettings,
+    required this.onOpenStepsSettings,
+    required this.onOpenSleepSettings,
+    required this.onOpenPulseSettings,
+  });
+
+  final VoidCallback onOpenAiSettings;
+  final VoidCallback onOpenStepsSettings;
+  final VoidCallback onOpenSleepSettings;
+  final VoidCallback onOpenPulseSettings;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+
+    return SingleChildScrollView(
+      key: const Key('onboarding_ai_health_page'),
+      padding: const EdgeInsets.all(DesignConstants.spacingXL),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const SizedBox(height: DesignConstants.spacingM),
+          Text(
+            l10n.onboardingAiHealthTitle,
+            style: theme.textTheme.headlineSmall?.copyWith(
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const SizedBox(height: DesignConstants.spacingS),
+          Text(
+            l10n.onboardingAiHealthSubtitle,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+          const SizedBox(height: DesignConstants.spacingXL),
+          SummaryCard(
+            child: Column(
+              children: [
+                _OnboardingSettingsTile(
+                  icon: LucideIcons.sparkles,
+                  title: l10n.aiSettingsTitle,
+                  subtitle: l10n.aiSettingsDescription,
+                  onTap: onOpenAiSettings,
+                ),
+                const Divider(height: 1),
+                _OnboardingSettingsTile(
+                  icon: LucideIcons.footprints,
+                  title: l10n.steps,
+                  subtitle: l10n.settingsStepsSubtitle,
+                  onTap: onOpenStepsSettings,
+                ),
+                const Divider(height: 1),
+                _OnboardingSettingsTile(
+                  icon: LucideIcons.moon,
+                  title: l10n.sleepSettingsSectionTitle,
+                  subtitle: l10n.settingsSleepSubtitle,
+                  onTap: onOpenSleepSettings,
+                ),
+                const Divider(height: 1),
+                _OnboardingSettingsTile(
+                  icon: LucideIcons.heart_pulse,
+                  title: l10n.pulseTitle,
+                  subtitle: l10n.settingsPulseSubtitle,
+                  onTap: onOpenPulseSettings,
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _OnboardingSettingsTile extends StatelessWidget {
+  const _OnboardingSettingsTile({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
+    return ListTile(
+      leading: Icon(icon),
+      title: Text(
+        title,
+        style: const TextStyle(fontWeight: FontWeight.bold),
+      ),
+      subtitle: Text(subtitle),
+      trailing: TextButton.icon(
+        onPressed: onTap,
+        icon: const Icon(LucideIcons.chevron_right),
+        label: Text(l10n.onboardingOpenSettings),
+      ),
+      onTap: onTap,
+    );
+  }
+}

@@ -1,0 +1,2435 @@
+{
+  "@@locale": "de",
+  "selectDateTitle": "Datum auswählen",
+  "selectTimeTitle": "Uhrzeit auswählen",
+  "appTitle": "FITALGO",
+  "bannerText": "Empfehlung / Aktuelles Workout",
+  "calories": "Kalorien",
+  "water": "Wasser",
+  "protein": "Protein",
+  "carbs": "Kohlenhydrate",
+  "fat": "Fett",
+  "steps": "Schritte",
+  "daily": "Täglich",
+  "today": "Heute",
+  "workoutSection": "Workout-Bereich - noch nicht implementiert",
+  "addMenuTitle": "Was möchtest du hinzufügen?",
+  "addFoodOption": "Lebensmittel hinzufügen",
+  "addLiquidOption": "Flüssigkeit hinzufügen",
+  "searchHintText": "Suchen...",
+  "mealtypeBreakfast": "Frühstück",
+  "mealtypeLunch": "Mittagessen",
+  "mealtypeDinner": "Abendessen",
+  "mealtypeSnack": "Snack",
+  "waterHeader": "Wasser & Getränke",
+  "openFoodFactsSource": "Daten von Open Food Facts",
+  "tabRecent": "Zuletzt",
+  "tabSearch": "Suchen",
+  "tabFavorites": "Favoriten",
+  "fabCreateOwnFood": "Eigenes Lebensmittel",
+  "recentEmptyState": "Deine zuletzt verwendeten Lebensmittel\nerscheinen hier.",
+  "favoritesEmptyState": "Du hast noch keine Favoriten.\nMarkiere ein Lebensmittel mit dem Herz-Icon, um es hier zu sehen.",
+  "searchInitialHint": "Bitte gib einen Suchbegriff ein.",
+  "searchNoResults": "Keine Ergebnisse gefunden.",
+  "createFoodScreenTitle": "Eigenes Lebensmittel erstellen",
+  "formFieldName": "Name des Lebensmittels",
+  "formFieldBrand": "Marke (optional)",
+  "formSectionMainNutrients": "Haupt-Nährwerte (pro 100g)",
+  "formFieldCalories": "Kalorien (kcal)",
+  "formFieldProtein": "Protein (g)",
+  "formFieldCarbs": "Kohlenhydrate (g)",
+  "formFieldFat": "Fett (g)",
+  "formSectionOptionalNutrients": "Weitere Nährwerte (optional, pro 100g)",
+  "formFieldSugar": "Davon Zucker (g)",
+  "formFieldFiber": "Ballaststoffe (g)",
+  "formFieldKj": "Kilojoule (kJ)",
+  "formFieldSalt": "Salz (g)",
+  "formFieldSodium": "Natrium (mg)",
+  "formFieldCalcium": "Kalzium (mg)",
+  "buttonSave": "Speichern",
+  "validatorPleaseEnterName": "Bitte gib einen Namen ein.",
+  "validatorPleaseEnterNumber": "Bitte gib eine gültige Zahl ein.",
+  "snackbarSaveSuccess": "{foodName} wurde erfolgreich gespeichert.",
+  "@snackbarSaveSuccess": {
+    "placeholders": {
+      "foodName": {
+        "type": "String"
+      }
+    }
+  },
+  "foodDetailSegmentPortion": "Portion",
+  "foodDetailSegment100g": "100g",
+  "sugar": "Zucker",
+  "fiber": "Ballaststoffe",
+  "salt": "Salz",
+  "caffeine": "Koffein",
+  "explorerScreenTitle": "Lebensmittel-Explorer",
+  "nutritionScreenTitle": "Ernährungsanalyse",
+  "entriesForDateRangeLabel": "Einträge für",
+  "noEntriesForPeriod": "Noch keine Einträge für diesen Zeitraum.",
+  "waterEntryTitle": "Wasser",
+  "profileScreenTitle": "Profil",
+  "profileDailyGoals": "Tägliche Ziele",
+  "profileDailyGoalsCL": "TÄGLICHE ZIELE",
+  "snackbarGoalsSaved": "Ziele erfolgreich gespeichert!",
+  "measurementsScreenTitle": "Messwerte",
+  "measurementsEmptyState": "Noch keine Messwerte erfasst.\nBeginne mit dem '+' Button.",
+  "addMeasurementDialogTitle": "Neuer Messwert",
+  "formFieldMeasurementType": "Art der Messung",
+  "formFieldMeasurementValue": "Wert ({unit})",
+  "validatorPleaseEnterValue": "Bitte Wert eingeben",
+  "measurementWeight": "Körpergewicht",
+  "measurementFatPercent": "Körperfett",
+  "measurementNeck": "Nacken",
+  "measurementShoulder": "Schulter",
+  "measurementChest": "Brust",
+  "measurementLeftBicep": "Linker Bizeps",
+  "measurementRightBicep": "Rechter Bizeps",
+  "measurementLeftForearm": "Linker Unterarm",
+  "measurementRightForearm": "Rechter Unterarm",
+  "measurementAbdomen": "Bauch",
+  "measurementWaist": "Taille",
+  "measurementHips": "Hüfte",
+  "measurementLeftThigh": "Linker Oberschenkel",
+  "measurementRightThigh": "Rechter Oberschenkel",
+  "measurementLeftCalf": "Linke Wade",
+  "measurementRightCalf": "Rechte Wade",
+  "drawerMenuTitle": "FITALGO Menü",
+  "drawerDashboard": "Dashboard",
+  "drawerFoodExplorer": "Lebensmittel-Explorer",
+  "drawerDataManagement": "Datensicherung",
+  "drawerMeasurements": "Messwerte",
+  "dataManagementTitle": "Datensicherung",
+  "exportCardTitle": "Daten exportieren",
+  "exportCardDescription": "Sichert alle deine Tagebucheinträge, Favoriten und eigenen Lebensmittel in einer einzigen Backup-Datei.",
+  "exportCardButton": "Backup erstellen",
+  "importCardTitle": "Daten importieren",
+  "importCardDescription": "Stellt deine Daten aus einer zuvor erstellten Backup-Datei wieder her. ACHTUNG: Alle aktuell in der App gespeicherten Daten werden dabei überschrieben!",
+  "importCardButton": "Backup wiederherstellen",
+  "recommendationDefault": "Tracke deine erste Mahlzeit!",
+  "recommendationOverTarget": "Letzte {count} Tage: +{difference} kcal über dem Ziel",
+  "@recommendationOverTarget": {
+    "placeholders": {
+      "count": {},
+      "difference": {}
+    }
+  },
+  "recommendationUnderTarget": "Letzte {count} Tage: {difference} kcal unter dem Ziel",
+  "@recommendationUnderTarget": {
+    "placeholders": {
+      "count": {},
+      "difference": {}
+    }
+  },
+  "recommendationOnTarget": "Letzte {count} Tage: Ziel erreicht ✅",
+  "@recommendationOnTarget": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "recommendationFirstEntry": "Super, dein erster Eintrag ist gemacht!",
+  "dialogConfirmTitle": "Bestätigung erforderlich",
+  "dialogConfirmImportContent": "Möchtest du wirklich die Daten aus diesem Backup wiederherstellen?\n\nACHTUNG: Alle deine aktuellen Einträge, Favoriten und eigenen Lebensmittel werden unwiderruflich gelöscht und ersetzt.",
+  "dialogButtonCancel": "Abbrechen",
+  "dialogButtonOverwrite": "Ja, alles überschreiben",
+  "snackbarNoFileSelected": "Keine Datei ausgewählt.",
+  "snackbarImportSuccessTitle": "Import erfolgreich!",
+  "snackbarImportSuccessContent": "Deine Daten wurden wiederhergestellt. Für eine korrekte Anzeige wird empfohlen, die App jetzt neu zu starten.",
+  "snackbarButtonOK": "OK",
+  "snackbarImportError": "Fehler beim Importieren der Daten.",
+  "snackbarExportSuccess": "Backup-Datei wurde an das System übergeben. Bitte wähle einen Speicherort.",
+  "snackbarExportFailed": "Export abgebrochen oder fehlgeschlagen.",
+  "profileUserHeight": "Körpergröße (cm)",
+  "workoutRoutinesTitle": "Trainingspläne",
+  "workoutHistoryTitle": "Workout-Verlauf",
+  "workoutHistoryButton": "Verlauf",
+  "emptyRoutinesTitle": "Keine Trainingspläne gefunden",
+  "emptyRoutinesSubtitle": "Erstelle deinen ersten Trainingsplan oder starte ein freies Training.",
+  "createFirstRoutineButton": "Ersten Plan erstellen",
+  "startEmptyWorkoutButton": "Freies Training",
+  "editRoutineSubtitle": "Tippen zum Bearbeiten, oder starte das Training.",
+  "startButton": "Start",
+  "addRoutineButton": "Neue Routine",
+  "freeWorkoutTitle": "Freies Training",
+  "finishWorkoutButton": "Beenden",
+  "addSetButton": "Satz hinzufügen",
+  "addExerciseToWorkoutButton": "Übung zum Workout hinzufügen",
+  "lastTimeLabel": "Letztes Mal",
+  "setLabel": "Satz",
+  "kgLabel": "Gewicht (kg)",
+  "repsLabel": "Wdh",
+  "cardioDistanceLabel": "Distanz (km)",
+  "cardioTimeLabel": "Zeit",
+  "cardioIntensityLabel": "Intens.",
+  "cardioIntensityShortLabel": "Int.",
+  "restTimerLabel": "Pause",
+  "skipButton": "Überspringen",
+  "appInitStarting": "App wird gestartet...",
+  "appInitInitializing": "Initialisierung läuft...",
+  "appInitFinalizing": "Abschluss",
+  "appInitCheckingBackups": "Backups werden geprüft...",
+  "appInitSkipDownload": "Download überspringen",
+  "appInitSkippingRemoteDownload": "Remote-Download wird übersprungen...",
+  "emptyHistory": "Noch keine Workouts abgeschlossen.",
+  "workoutDetailsTitle": "Workout-Details",
+  "workoutHeartRateSectionTitle": "Herzfrequenz",
+  "workoutHeartRateAverageLabel": "Ø",
+  "workoutHeartRateMaxLabel": "Max",
+  "workoutHeartRateMinLabel": "Min",
+  "workoutHeartRateQualityReady": "Gute Abdeckung",
+  "workoutHeartRateQualityLimited": "Begrenzte Daten",
+  "workoutHeartRateQualityInsufficient": "Sehr spärlich",
+  "workoutHeartRateQualityNoData": "Keine Daten",
+  "workoutHeartRateNoDataGeneral": "Für dieses Workout-Fenster wurden keine Herzfrequenzdaten gefunden.",
+  "workoutHeartRateNoDataPermission": "Für Workout-Herzfrequenz wird eine Herzfrequenz-Berechtigung benötigt.",
+  "workoutHeartRateNoDataUnavailable": "Herzfrequenzdaten sind auf diesem Gerät aktuell nicht verfügbar.",
+  "workoutHeartRateNoDataWorkoutNotFinished": "Die Herzfrequenz-Zusammenfassung erscheint nach einem abgeschlossenen Workout.",
+  "workoutHeartRateNoDataInvalidWindow": "Das Workout-Zeitfenster ist ungültig, daher kann die Herzfrequenz nicht ausgewertet werden.",
+  "workoutHeartRateNoDataQueryFailed": "Herzfrequenzdaten für dieses Workout konnten nicht gelesen werden.",
+  "workoutHeartRateLimitedChartHint": "Zu wenige konsistente Messpunkte für einen verlässlichen Chart.",
+  "workoutHeartRateSampleCount": "{count, plural, =0{Keine Samples} one{1 Sample} other{{count} Samples}}",
+  "@workoutHeartRateSampleCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "No": {}
+    }
+  },
+  "workoutNotFound": "Workout nicht gefunden.",
+  "totalVolumeLabel": "Gesamtvolumen",
+  "notesLabel": "Notizen",
+  "workoutImportTitle": "Externer Workout-Import",
+  "workoutImportDescription": "Importiere deinen Trainingsverlauf aus einer CSV- oder Excel-Exportdatei.",
+  "workoutImportButton": "Workout-Daten importieren",
+  "workoutImportSuccess": "{count} Workouts erfolgreich importiert!",
+  "@workoutImportSuccess": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "workoutImportFailed": "Import fehlgeschlagen. Bitte überprüfe die Datei.",
+  "importUnitSelectionTitle": "Einheit beim Import",
+  "importUnitSelectionDescription": "In welcher Einheit liegen die Daten der Datei vor?",
+  "unitMetricLabel": "Metrisch (kg)",
+  "unitImperialLabel": "Imperial (lbs)",
+  "excelExportButton": "Excel-Export (.xlsx)",
+  "exportWorkoutHistory": "Workout-Verlauf",
+  "exportNutritionDiary": "Ernährungstagebuch",
+  "exportMeasurements": "Messwerte",
+  "startWorkout": "Workout starten",
+  "addMeasurement": "Messwert hinzufügen",
+  "filterToday": "Heute",
+  "filter7Days": "7 Tage",
+  "filter30Days": "30 Tage",
+  "filterAll": "Alle",
+  "showLess": "Weniger anzeigen",
+  "showMoreDetails": "Mehr Details anzeigen",
+  "deleteConfirmTitle": "Löschen bestätigen",
+  "deleteConfirmContent": "Möchtest du diesen Eintrag wirklich löschen?",
+  "cancel": "Abbrechen",
+  "delete": "Löschen",
+  "save": "Speichern",
+  "unsavedChangesTitle": "Ungespeicherte Änderungen",
+  "unsavedChangesContent": "Du hast ungespeicherte Änderungen. Möchtest du diese vor dem Verlassen speichern?",
+  "share": "Teilen",
+  "shareWorkout": "Workout teilen",
+  "shareRoutine": "Routine teilen",
+  "shareAsImage": "Als Bild teilen",
+  "shareAsText": "Als Text teilen",
+  "sharedFromFITALGO": "Geteilt mit FITALGO",
+  "sharedWithFITALGO": "Geteilt mit FITALGO",
+  "shareImageSummary": "Zusammenfassung",
+  "shareImageExercises": "Übungen",
+  "shareImageMuscleFocus": "Muskel-Fokus",
+  "shareImageMinimal": "Minimal",
+  "volume": "Volumen",
+  "moreExercises": "+ {count} weitere Übungen",
+  "@moreExercises": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shareSetNumber": "Set {number}",
+  "@shareSetNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "repsShort": "Wdh",
+  "shareFailed": "Teilen fehlgeschlagen",
+  "workoutShareTitle": "Workout",
+  "routineShareTitle": "Routine",
+  "setTypeWarmup": "Aufwärmsatz",
+  "setTypeWork": "Arbeitssätze",
+  "setTypeFailure": "Satz bis zum Muskelversagen",
+  "setTypeDropset": "Dropsatz",
+  "setTypeSuperset": "Supersatz",
+  "setTypeOther": "Sonstige Sätze",
+  "setTypeWarmupSuffix": "Aufwärmen",
+  "setTypeFailureSuffix": "Muskelversagen",
+  "setTypeDropsetSuffix": "Dropsatz",
+  "setTypeSupersetSuffix": "Supersatz",
+  "setTypeOtherSuffix": "Spezial",
+  "warmupSetCount": "{count, plural, =1{1 Aufwärmsatz} other{{count} Aufwärmsätze}}",
+  "workSetCount": "{count, plural, =1{1 Arbeitssatz} other{{count} Arbeitssätze}}",
+  "failureSetCount": "{count, plural, =1{1 Satz bis zum Muskelversagen} other{{count} Sätze bis zum Muskelversagen}}",
+  "dropsetCount": "{count, plural, =1{1 Dropsatz} other{{count} Dropsätze}}",
+  "supersetSetCount": "{count, plural, =1{1 Supersatz} other{{count} Supersätze}}",
+  "otherSetCount": "{count, plural, =1{1 Spezial-Satz} other{{count} Spezial-Sätze}}",
+  "warmupCompactCount": "{count, plural, =1{1 Aufwärmen} other{{count} Aufwärmen}}",
+  "workCompactCount": "{count, plural, =1{1 Arbeit} other{{count} Arbeit}}",
+  "failureCompactCount": "{count, plural, =1{1 Muskelversagen} other{{count} Muskelversagen}}",
+  "dropsetCompactCount": "{count, plural, =1{1 Dropsatz} other{{count} Dropsätze}}",
+  "supersetCompactCount": "{count, plural, =1{1 Supersatz} other{{count} Supersätze}}",
+  "otherCompactCount": "{count, plural, =1{1 Spezial} other{{count} Spezial}}",
+  "shareExercisesLabel": "Übungen",
+  "shareSetsLabel": "Sätze",
+  "shareSetLabel": "Satz",
+  "tabBaseFoods": "Grundnahrungsmittel",
+  "baseFoodsEmptyState": "Dieser Bereich wird bald mit einer kuratierten Liste von Grundnahrungsmitteln wie Obst, Gemüse und mehr gefüllt sein.",
+  "noBrand": "Keine Marke",
+  "unknown": "Unbekannt",
+  "backupFileSubject": "FITALGO App Backup - {timestamp}",
+  "@backupFileSubject": {
+    "placeholders": {
+      "timestamp": {
+        "type": "String"
+      }
+    }
+  },
+  "foodItemSubtitle": "{brand} - {calories} kcal / 100g",
+  "@foodItemSubtitle": {
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      },
+      "calories": {
+        "type": "int"
+      }
+    }
+  },
+  "foodListSubtitle": "{grams}g - {time}",
+  "@foodListSubtitle": {
+    "placeholders": {
+      "grams": {
+        "type": "int"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "foodListTrailingKcal": "{calories} kcal",
+  "@foodListTrailingKcal": {
+    "placeholders": {
+      "calories": {
+        "type": "int"
+      }
+    }
+  },
+  "waterListTrailingMl": "{milliliters} ml",
+  "@waterListTrailingMl": {
+    "placeholders": {
+      "milliliters": {
+        "type": "int"
+      }
+    }
+  },
+  "exerciseCatalogTitle": "Übungskatalog",
+  "filterByMuscle": "Nach Muskelgruppe filtern",
+  "noExercisesFound": "Keine Übungen gefunden.",
+  "noDescriptionAvailable": "Keine Beschreibung verfügbar.",
+  "filterByCategory": "Nach Kategorie filtern",
+  "edit": "Bearbeiten",
+  "repsLabelShort": "Wdh",
+  "titleNewRoutine": "Neue Routine",
+  "titleEditRoutine": "Routine bearbeiten",
+  "validatorPleaseEnterRoutineName": "Bitte gib der Routine einen Namen.",
+  "snackbarRoutineCreated": "Routine erstellt. Füge nun Übungen hinzu.",
+  "snackbarRoutineSaved": "Routine gespeichert.",
+  "saveAsRoutineButton": "Als Routine speichern",
+  "saveAsRoutineTitle": "Als Routine speichern",
+  "saveAsRoutinePrompt": "Bitte gib einen Namen für die neue Routine ein:",
+  "saveAsRoutineSuccess": "Routine erstellt!",
+  "snackbarRoutineSavedAction": "Ansehen",
+  "formFieldRoutineName": "Name der Routine",
+  "emptyStateAddFirstExercise": "Füge deine erste Übung hinzu.",
+  "setCount": "{count,plural, =1{1 Satz}other{{count} Sätze}}",
+  "@setCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fabAddExercise": "Übung hinzufügen",
+  "kgLabelShort": "kg",
+  "drawerExerciseCatalog": "Übungskatalog",
+  "lastWorkoutTitle": "Letztes Workout",
+  "repeatButton": "Wiederholen",
+  "weightHistoryTitle": "Gewichtsverlauf",
+  "hideSummary": "Übersicht ausblenden",
+  "showSummary": "Übersicht einblenden",
+  "exerciseDataAttribution": "Übungsdaten von wger",
+  "duplicate": "Duplizieren",
+  "deleteRoutineConfirmContent": "Möchtest du den Trainingsplan '{routineName}' wirklich unwiderruflich löschen?",
+  "@deleteRoutineConfirmContent": {
+    "placeholders": {
+      "routineName": {
+        "type": "String"
+      }
+    }
+  },
+  "editPauseTimeTitle": "Pausendauer bearbeiten",
+  "pauseInSeconds": "Pause in Sekunden",
+  "editPauseTime": "Pause bearbeiten",
+  "pauseDuration": "{seconds} Sekunden Pause",
+  "@pauseDuration": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "maxPauseDuration": "Pausen bis zu {seconds}s",
+  "@maxPauseDuration": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteWorkoutConfirmContent": "Möchtest du dieses protokollierte Workout wirklich unwiderruflich löschen?",
+  "removeExercise": "Übung entfernen",
+  "deleteExerciseConfirmTitle": "Übung entfernen?",
+  "deleteExerciseConfirmContent": "Möchtest du '{exerciseName}' wirklich aus diesem Trainingsplan entfernen?",
+  "@deleteExerciseConfirmContent": {
+    "placeholders": {
+      "exerciseName": {
+        "type": "String"
+      }
+    }
+  },
+  "doneButtonLabel": "Fertig",
+  "setRestTimeButton": "Pause einstellen",
+  "deleteExerciseButton": "Übung löschen",
+  "restOverLabel": "Pause vorbei",
+  "workoutRunningLabel": "Workout läuft …",
+  "continueButton": "Weiter",
+  "discardButton": "Verwerfen",
+  "workoutStatsTitle": "Training (7 Tage)",
+  "workoutsLabel": "Workouts",
+  "durationLabel": "Dauer",
+  "volumeLabel": "Volumen",
+  "@durationLabel": {
+    "description": "Label für die Zusammenfassung der Trainingsdauer"
+  },
+  "@setsLabel": {
+    "description": "Label für die Zusammenfassung der Satzzahl"
+  },
+  "setsLabel": "Sätze",
+  "@muscleSplitLabel": {
+    "description": "Label für das Muskel-Split-Balkendiagramm"
+  },
+  "muscleSplitLabel": "Muskel-Split",
+  "snackbar_could_not_open_open_link": "Konnte Link nicht öffnen",
+  "chart_no_data_for_period": "Keine Daten für diesen Zeitraum.",
+  "amount_in_milliliters": "Menge in Millilitern",
+  "amount_in_grams": "Menge in Gramm",
+  "meal_label": "Mahlzeit",
+  "add_to_water_intake": "Zur Trinkmenge hinzufügen",
+  "create_exercise_screen_title": "Eigene Übung erstellen",
+  "exercise_name_label": "Name der Übung",
+  "category_label": "Kategorie",
+  "description_optional_label": "Beschreibung (optional)",
+  "primary_muscles_label": "Primäre Muskeln",
+  "primary_muscles_hint": "z.B. Brust, Trizeps",
+  "secondary_muscles_label": "Sekundäre Muskeln (optional)",
+  "secondary_muscles_hint": "z.B. Schultern",
+  "fluidNameLabel": "Name",
+  "sugarPer100mlLabel": "Zucker (g / 100ml)",
+  "set_type_normal": "Normal",
+  "set_type_warmup": "Warmup",
+  "set_type_failure": "Failure",
+  "set_type_dropset": "Dropset",
+  "set_reps_hint": "8-12",
+  "data_export_button": "Exportieren",
+  "data_import_button": "Importieren",
+  "snackbar_button_ok": "OK",
+  "measurement_session_detail_view": "Detailansicht der Messsession.",
+  "unit_grams": "g",
+  "unit_kcal": "kcal",
+  "delete_profile_picture_button": "Profilbild löschen",
+  "attribution_title": "Attribution",
+  "add_liquid_title": "Flüssigkeit hinzufügen",
+  "add_button": "Hinzufügen",
+  "discard_button": "Verwerfen",
+  "continue_workout_button": "Fortsetzen",
+  "soon_available_snackbar": "Dieser Screen wird bald verfügbar sein!",
+  "start_button": "Start",
+  "today_overview_text": "HEUTE IM BLICK",
+  "quick_add_text": "SCHNELLES HINZUFÜGEN",
+  "scann_barcode_capslock": "Barcode scannen",
+  "protocol_today_capslock": "HEUTIGES PROTOKOLL",
+  "my_plans_capslock": "MEINE PLÄNE",
+  "overview_capslock": "ÜBERBLICK",
+  "manage_all_plans": "Alle Pläne verwalten",
+  "workoutSectionStart": "Start",
+  "workoutSectionMyPlans": "Meine Pläne",
+  "workoutSectionHistoryLibrary": "Verlauf & Bibliothek",
+  "workoutAllRoutines": "Alle Routinen",
+  "workoutEntryWorkouts": "Workouts",
+  "free_training": "Freies Training",
+  "my_consistency": "MEINE KONSISTENZ",
+  "calendar_currently_not_available": "Die Kalender-Ansicht ist in Kürze verfügbar.",
+  "in_depth_analysis": "TIEFEN-ANALYSE",
+  "body_measurements": "Körpermaße",
+  "measurements_description": "Gewicht, KFA und Umfänge analysieren.",
+  "nutrition_description": "Makros, Kalorien und Trends auswerten.",
+  "training_analysis": "Trainings-Analyse",
+  "training_analysis_description": "Volumen, Kraft und Progression verfolgen.",
+  "load_dots": "lade...",
+  "profile_capslock": "PROFIL",
+  "settings_capslock": "EINSTELLUNGEN",
+  "settingsTitle": "Einstellungen",
+  "settingsUpdateFoodDatabase": "Datenbanken aktualisieren",
+  "settingsUpdateFoodDatabaseSubtitle": "Prüfe manuell auf Aktualisierungen für die Lebensmittel- und Übungsdatenbanken.",
+  "settingsUpdateFoodDatabaseSuccess": "Datenbanken erfolgreich aktualisiert.",
+  "settingsUpdateFoodDatabaseError": "Fehler beim Aktualisieren der Datenbanken: {error}",
+  "@settingsUpdateFoodDatabaseError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsGuidedTourSectionTitle": "Geführte Tour",
+  "settingsRestartAppTourTitle": "App-Tour neu starten",
+  "settingsRestartAppTourSubtitle": "Starte die kurze Orientierung durch die App erneut.",
+  "my_goals": "Meine Ziele",
+  "my_goals_description": "Kalorien, Makros und Wasser anpassen.",
+  "backup_and_import": "Datensicherung & Import",
+  "backup_and_import_description": "Backups erstellen, wiederherstellen und Daten importieren.",
+  "feedbackReportSettingsSectionTitle": "Support",
+  "feedbackReportSettingsEntryTitle": "Feedback senden",
+  "feedbackReportSettingsEntrySubtitle": "Erstelle einen lokalen Diagnosebericht und wähle anschließend, wie du ihn teilen möchtest.",
+  "about_and_legal_capslock": "ÜBER & RECHTLICHES",
+  "feedbackReportScreenTitle": "Feedback-Bericht",
+  "feedbackReportPrivacyTitle": "Datenschutz zuerst",
+  "feedbackReportPrivacyBody": "Dieser Bericht wird lokal auf deinem Gerät erzeugt. Es wird nichts automatisch gesendet. Nur die Informationen aus der Vorschau werden übernommen, wenn du kopierst, speicherst, teilst oder per E-Mail versendest. Beim E-Mail-Versand wird ein Entwurf an feedback@schotte.me geöffnet, den du vor dem Senden prüfen, bearbeiten oder abbrechen kannst.",
+  "feedbackReportOptionalNoteTitle": "Optionale Notiz",
+  "feedbackReportOptionalNoteLabel": "Deine Notiz (optional)",
+  "feedbackReportOptionalNoteHint": "Beschreibe, was passiert ist, was du erwartet hast und wie man es reproduzieren kann.",
+  "feedbackReportIncludeSectionTitle": "Im Bericht enthalten",
+  "feedbackReportIncludeAdaptiveNutrition": "Adaptive-Ernährungsdiagnose",
+  "feedbackReportIncludeBackupRestore": "Backup-/Restore-Diagnose",
+  "feedbackReportIncludeUserNote": "Benutzernotiz",
+  "feedbackReportGeneratePreview": "Vorschau erzeugen",
+  "feedbackReportPreviewTitle": "Vorschau",
+  "feedbackReportActionCopy": "Kopieren",
+  "feedbackReportActionSave": "Speichern",
+  "feedbackReportActionShare": "Teilen",
+  "feedbackReportActionEmail": "E-Mail",
+  "feedbackReportCopied": "Bericht in die Zwischenablage kopiert.",
+  "feedbackReportSavedToTemporaryFile": "In eine temporäre Berichtsdatei gespeichert.",
+  "feedbackReportShareCompleted": "Teilen-Dialog geöffnet.",
+  "feedbackReportShareCanceled": "Teilen abgebrochen.",
+  "feedbackReportEmailOpenFailed": "E-Mail-App konnte nicht geöffnet werden.",
+  "feedbackReportEmailSubject": "FITALGO Feedback-Bericht",
+  "feedbackReportReportTitle": "FITALGO Feedback-Bericht",
+  "feedbackReportReportGeneratedAt": "Erstellt",
+  "feedbackReportReportAppVersion": "App-Version",
+  "feedbackReportReportBuildNumber": "Build-Nummer",
+  "feedbackReportReportPlatform": "Plattform",
+  "feedbackReportReportOsVersion": "OS-Version",
+  "feedbackReportUnavailable": "nicht verfügbar",
+  "feedbackReportSectionUserNote": "Benutzernotiz",
+  "feedbackReportSectionAdaptiveNutrition": "Adaptive-Ernährungsdiagnose",
+  "feedbackReportSectionBackupRestore": "Backup-/Restore-Diagnose",
+  "attribution_and_license": "Attribution & Lizenzen",
+  "data_from_off_and_wger": "Daten von Open Food Facts und wger.",
+  "app_version": "App Version",
+  "all_measurements": "ALLE MESSWERTE",
+  "all_measurements_no_cap": "Alle Messwerte",
+  "date_and_time_of_measurement": "Datum & Uhrzeit der Messung",
+  "onbWelcomeTitle": "Willkommen bei FITALGO",
+  "@onbWelcomeTitle": {
+    "description": "Onboarding Folie 1 Titel"
+  },
+  "onbWelcomeBody": "Starte mit deinen persönlichen Zielen für Training und Ernährung.",
+  "@onbWelcomeBody": {
+    "description": "Onboarding Folie 1 Beschreibung"
+  },
+  "onbTrackTitle": "Alles tracken",
+  "@onbTrackTitle": {
+    "description": "Onboarding Folie 2 Titel"
+  },
+  "onbTrackBody": "Erfasse Ernährung, Workouts und Messwerte — alles an einem Ort.",
+  "@onbTrackBody": {
+    "description": "Onboarding Folie 2 Beschreibung"
+  },
+  "onbPrivacyTitle": "Offline-first & Privatsphäre",
+  "@onbPrivacyTitle": {
+    "description": "Onboarding Folie 3 Titel"
+  },
+  "onbPrivacyBody": "Deine Daten bleiben auf dem Gerät. Keine Cloud-Konten, kein Hintergrund-Sync.",
+  "@onbPrivacyBody": {
+    "description": "Onboarding Folie 3 Beschreibung"
+  },
+  "onbFinishTitle": "Alles bereit",
+  "@onbFinishTitle": {
+    "description": "Onboarding letzte Folie Titel"
+  },
+  "onbFinishBody": "Du kannst loslegen. Einstellungen lassen sich jederzeit anpassen.",
+  "@onbFinishBody": {
+    "description": "Onboarding letzte Folie Beschreibung"
+  },
+  "onbFinishCta": "Los geht’s!",
+  "@onbFinishCta": {
+    "description": "Abschluss-Button zum Beenden des Onboardings"
+  },
+  "onbShowTutorialAgain": "Onboarding wiederholen",
+  "@onbShowTutorialAgain": {
+    "description": "Einstellungs-Eintrag zum erneuten Öffnen des Onboardings"
+  },
+  "appTourOfferTitle": "Kurze App-Tour starten?",
+  "appTourOfferBody": "Du bekommst eine kurze Orientierung zu den wichtigsten Bereichen. Du kannst jetzt überspringen und später in den Einstellungen neu starten.",
+  "appTourOfferStart": "Tour starten",
+  "appTourOfferSkip": "Vielleicht später",
+  "appTourSkip": "Überspringen",
+  "appTourNext": "Weiter",
+  "appTourDone": "Fertig",
+  "appTourStepNavigationTitle": "Hauptnavigation",
+  "appTourStepNavigationBody": "Über die unteren Tabs wechselst du zwischen Tagebuch, Workout, Statistiken und Ernährung.",
+  "appTourStepQuickActionsTitle": "Schnellaktionen",
+  "appTourStepQuickActionsBody": "Mit dem Plus-Button fügst du schnell Essen, Getränke, Messwerte, Workouts und mehr hinzu.",
+  "appTourStepDiaryTitle": "Tagebuch",
+  "appTourStepDiaryBody": "Im Tagebuch siehst du deinen Tag auf einen Blick und erfasst Mahlzeiten, Hydration und Supplements.",
+  "appTourStepWorkoutTitle": "Workout",
+  "appTourStepWorkoutBody": "Im Workout-Bereich startest du Einheiten, verwaltest Routinen und prüfst deinen Trainingsverlauf.",
+  "appTourStepNutritionTitle": "Ernährung",
+  "appTourStepNutritionBody": "Im Ernährungsbereich planst du Mahlzeiten, prüfst Ziele und nutzt Tools wie Meal-Vorlagen.",
+  "appTourStepStatisticsTitle": "Statistiken",
+  "appTourStepStatisticsBody": "Die Statistiken zeigen Trends und Fortschritt, damit du Veränderungen besser verstehst.",
+  "onbSetGoalsCta": "Ziele festlegen",
+  "@onbSetGoalsCta": {
+    "description": "Optionale CTA-Verknüpfung zur Ziele-Seite im Onboarding"
+  },
+  "onbHeaderTitle": "Tutorial",
+  "@onbHeaderTitle": {
+    "description": "Onboarding Kopfzeilen-Titel"
+  },
+  "onbHeaderSkip": "Überspringen",
+  "@onbHeaderSkip": {
+    "description": "Skip-Button in der Onboarding-Kopfzeile"
+  },
+  "onbBack": "Zurück",
+  "@onbBack": {
+    "description": "Zurück-Button in der Onboarding-Fußleiste"
+  },
+  "onbNext": "Weiter",
+  "@onbNext": {
+    "description": "Weiter-Button in der Onboarding-Fußleiste"
+  },
+  "onbGuideTitle": "So funktioniert das Tutorial",
+  "@onbGuideTitle": {
+    "description": "Leittext-Titel im Onboarding"
+  },
+  "onbGuideBody": "Wische zwischen den Folien oder nutze Weiter. Tippe die Buttons auf jeder Folie, um Funktionen auszuprobieren. Du kannst jederzeit über Überspringen beenden.",
+  "@onbGuideBody": {
+    "description": "Leittext-Beschreibung im Onboarding"
+  },
+  "onbCtaOpenNutrition": "Ernährung öffnen",
+  "@onbCtaOpenNutrition": {
+    "description": "CTA zum Öffnen des Ernährungsteils"
+  },
+  "onbCtaLearnMore": "Mehr erfahren",
+  "@onbCtaLearnMore": {
+    "description": "CTA für weitere Infos zu Datenschutz/Offline"
+  },
+  "onbBadgeDone": "Erledigt",
+  "@onbBadgeDone": {
+    "description": "Badge-Label nach Abschluss einer Aktion"
+  },
+  "onbTipSetGoals": "Tipp: Lege zuerst deine Ziele fest",
+  "@onbTipSetGoals": {
+    "description": "Hinweistext auf der Ziele-Folie"
+  },
+  "onbTipAddEntry": "Tipp: Füge heute einen Eintrag hinzu",
+  "@onbTipAddEntry": {
+    "description": "Hinweistext auf der Ernährungs-Folie"
+  },
+  "onbTipLocalControl": "Du kontrollierst alle Daten lokal",
+  "@onbTipLocalControl": {
+    "description": "Hinweis auf Privatsphäre-Folie"
+  },
+  "onbTrackHowBody": "So erfasst du Ernährung:\n• Öffne den Tab „Food“.\n• Tippe auf das + Symbol.\n• Suche Produkte oder scanne einen Barcode.\n• Passe Portion und Uhrzeit an.\n• Speichere in deinem Tagebuch.",
+  "@onbTrackHowBody": {
+    "description": "Onboarding Folie 2 ersetzt: Schritt-für-Schritt-Anleitung zur Ernährungserfassung"
+  },
+  "onbMeasureTitle": "Messwerte erfassen",
+  "@onbMeasureTitle": {
+    "description": "Onboarding Folien-Titel für Messwerte"
+  },
+  "onbMeasureBody": "So fügst du Messungen hinzu:\n• Öffne den Tab „Stats“.\n• Tippe auf das + Symbol.\n• Wähle eine Messgröße (z. B. Gewicht, Taille, KFA).\n• Gib Wert und Uhrzeit ein.\n• Speichere deinen Eintrag.",
+  "@onbMeasureBody": {
+    "description": "Schritt-für-Schritt-Anleitung für Messwerte"
+  },
+  "onbTipMeasureToday": "Tipp: Trage dein heutiges Gewicht ein, um den Graphen zu starten",
+  "@onbTipMeasureToday": {
+    "description": "Hinweis für Messwerte-Folie"
+  },
+  "onbTrainTitle": "Trainieren mit Routinen",
+  "@onbTrainTitle": {
+    "description": "Onboarding Folien-Titel für Training/Routinen"
+  },
+  "onbTrainBody": "Routine erstellen und Workout starten:\n• Öffne den Tab „Train“.\n• Tippe auf Routine erstellen und füge Übungen und Sätze hinzu.\n• Speichere die Routine.\n• Tippe auf Start, um zu beginnen – oder nutze „Freies Training starten“.",
+  "@onbTrainBody": {
+    "description": "Anleitung zum Erstellen einer Routine und Starten eines Workouts"
+  },
+  "onbTipStartWorkout": "Tipp: Starte ein freies Training für eine schnelle Einheit",
+  "@onbTipStartWorkout": {
+    "description": "Hinweis für Training-Folie"
+  },
+  "unitsSection": "Einheiten",
+  "weightUnit": "Gewichtseinheit",
+  "lengthUnit": "Längeneinheit",
+  "comingSoon": "In Kürze verfügbar",
+  "noFavorites": "Keine Favoriten",
+  "nothingTrackedYet": "Noch nichts erfasst",
+  "snackbarBarcodeNotFound": "Kein Produkt für Barcode \"{barcode}\" gefunden.",
+  "@snackbarBarcodeNotFound": {
+    "placeholders": {
+      "barcode": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryHint": "z.B. Brust, Rücken, Beine...",
+  "validatorPleaseEnterCategory": "Bitte eine Kategorie angeben.",
+  "dialogEnterPasswordImport": "Passwort für den Import eingeben",
+  "dataManagementBackupTitle": "FITALGO Datensicherung",
+  "dataManagementBackupDescription": "Sichere oder wiederherstelle alle deine App-Daten. Ideal für einen Gerätewechsel.",
+  "exportEncrypted": "Verschlüsselt exportieren",
+  "dialogPasswordForExport": "Passwort für verschlüsselten Export",
+  "snackbarEncryptedBackupShared": "Verschlüsseltes Backup geteilt.",
+  "exportFailed": "Export fehlgeschlagen.",
+  "csvExportTitle": "Daten-Export (CSV)",
+  "csvExportDescription": "Exportiere Teile deiner Daten als CSV-Datei zur Analyse in anderen Programmen.",
+  "snackbarSharingNutrition": "Ernährungstagebuch wird geteilt...",
+  "snackbarExportFailedNoEntries": "Export fehlgeschlagen. Eventuell existieren noch keine Einträge.",
+  "snackbarSharingMeasurements": "Messwerte werden geteilt...",
+  "snackbarSharingWorkouts": "Trainingsverlauf wird geteilt...",
+  "mapExercisesTitle": "Übungen zuordnen",
+  "mapExercisesDescription": "Unbekannte Namen aus Logs auf wger-Übungen mappen.",
+  "mapExercisesButton": "Mapping starten",
+  "autoBackupTitle": "Automatische Backups",
+  "autoBackupDescription": "Legt periodisch eine Sicherung im Ordner ab. Derzeitiger Ordner:",
+  "autoBackupDefaultFolder": "App-Dokumente/Backups (Standard)",
+  "autoBackupChooseFolder": "Ordner wählen",
+  "autoBackupCopyPath": "Pfad kopieren",
+  "autoBackupRunNow": "Jetzt Auto-Backup prüfen & ausführen",
+  "autoBackupRequestAccessSubtitle": "Um deine Daten automatisch zu sichern, benötigt FITALGO Zugriff auf einen von dir gewählten Ordner. Deine Backups werden dort gespeichert.",
+  "snackbarAutoBackupSuccess": "Auto-Backup durchgeführt.",
+  "snackbarAutoBackupFailed": "Auto-Backup fehlgeschlagen oder abgebrochen.",
+  "localDataDeletionCardTitle": "Lokale App-Daten",
+  "localDataDeletionCardDescription": "Löscht dauerhaft deine auf diesem Gerät gespeicherten Daten und setzt FITALGO in einen frischen lokalen Zustand zurück.",
+  "deleteAllLocalAppData": "Alle lokalen App-Daten löschen",
+  "localDataDeletionConfirmTitle": "Alle lokalen App-Daten löschen?",
+  "localDataDeletionConfirmBody": "Dies löscht dauerhaft lokal gespeicherte Workouts, Ernährungslogs, Messwerte, Supplements, Einstellungen/Zustand, zwischengespeicherte Analysen und lokale App-Daten.\n\nDies löscht keine Daten, die bereits zu Apple Health oder Health Connect exportiert wurden.\n\nDies löscht keine Daten externer Anbieter und keine entfernten öffentlichen Katalogquellen. Gebündelte App-Assets und erforderliche Standardkataloge bleiben erhalten oder werden neu angelegt, damit die App nach dem Zurücksetzen starten kann.",
+  "localDataDeletionTypeDeleteLabel": "Zum Bestätigen DELETE eingeben",
+  "localDataDeletionSuccessTitle": "Lokale Daten gelöscht",
+  "localDataDeletionSuccessBody": "FITALGO kehrt nun zum initialen Einrichtungszustand zurück.",
+  "localDataDeletionFailed": "Lokale Daten konnten nicht gelöscht werden. Bitte versuche es erneut.",
+  "noUnknownExercisesFound": "Keine unbekannten Übungen gefunden",
+  "snackbarAutoBackupFolderSet": "Auto-Backup-Ordner gesetzt:\n{path}",
+  "@snackbarAutoBackupFolderSet": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "snackbarPathCopied": "Pfad kopiert",
+  "passwordLabel": "Passwort",
+  "descriptionLabel": "Beschreibung",
+  "involvedMuscles": "Involvierte Muskeln",
+  "primaryLabel": "Primär:",
+  "secondaryLabel": "Sekundär:",
+  "noMusclesSpecified": "Keine Muskeln angegeben.",
+  "frontLabel": "Vorne",
+  "backLabel": "Hinten",
+  "noSelection": "Keine Auswahl",
+  "selectButton": "Auswählen",
+  "applyingChanges": "Wird angewendet...",
+  "applyMapping": "Zuordnung anwenden",
+  "mappingSuggestions": "Vorschläge",
+  "mappingSuggestionsEmpty": "Keine passenden Übungen gefunden",
+  "personalData": "Persönliche Daten",
+  "personalDataCL": "PERSÖNLICHE DATEN",
+  "macroDistribution": "Makronährstoff-Verteilung",
+  "dialogFinishWorkoutBody": "Möchtest du dieses Workout wirklich abschließen?",
+  "attributionText": "Diese App verwendet Daten von externen Quellen:\n\n● Übungsdaten und Bilder von wger (wger.de), lizenziert unter der CC-BY-SA 4.0 Lizenz.\n\n● Lebensmittel-Datenbank von Open Food Facts (openfoodfacts.org), verfügbar unter der Open Database License (ODbL).",
+  "errorRoutineNotFound": "Routine nicht gefunden",
+  "workoutHistoryEmptyTitle": "Dein Verlauf ist leer",
+  "workoutSummaryTitle": "Workout Abgeschlossen",
+  "workoutSummaryExerciseOverview": "Übersicht der Übungen",
+  "nutritionDiary": "Ernährungstagebuch",
+  "detailedNutrientGoals": "Detail-Nährwerte",
+  "detailedNutrientGoalsCL": "DETAIL-NÄHRWERTE",
+  "supplementTrackerTitle": "Supplement-Tracker",
+  "supplementTrackerDescription": "Ziele, Limits und Einnahmen verfolgen.",
+  "createSupplementTitle": "Supplement erstellen",
+  "supplementNameLabel": "Name des Supplements",
+  "defaultDoseLabel": "Standard-Dosis",
+  "unitLabel": "Einheit",
+  "dailyGoalLabel": "Tagesziel (optional)",
+  "dailyLimitLabel": "Tageslimit (optional)",
+  "dailyProgressTitle": "Tagesfortschritt",
+  "todaysLogTitle": "Heutiges Protokoll",
+  "logIntakeTitle": "Einnahme protokollieren",
+  "emptySupplementGoals": "Lege Ziele oder Limits für Supplements fest, um deinen Fortschritt hier zu sehen.",
+  "emptySupplementLogs": "Noch keine Einnahmen für heute protokolliert.",
+  "doseLabel": "Dosis",
+  "settingsDescription": "Thema, Einheiten, Daten und mehr",
+  "settingsAppearance": "Erscheinungsbild",
+  "themeSystem": "System",
+  "themeLight": "Hell",
+  "themeDark": "Dunkel",
+  "caffeinePrompt": "Koffein (optional)",
+  "caffeineUnit": "mg pro 100ml",
+  "profile": "Profil",
+  "measurementWeightCapslock": "KÖRPERGEWICHT",
+  "diary": "Tagebuch",
+  "analysis": "Analyse",
+  "yesterday": "Gestern",
+  "dayBeforeYesterday": "Vorgestern",
+  "statistics": "Statistiken",
+  "workout": "Workout",
+  "addFoodTitle": "Lebensmittel hinzufügen",
+  "nutritionExplorerTitle": "Lebensmittel Explorer",
+  "myMeals": "Meine Mahlzeiten",
+  "myMealsCL": "MEINE MAHLZEITEN",
+  "nutritionSectionTodayInFocus": "Heute im Blick",
+  "nutritionSectionMyMeals": "Meine Mahlzeiten",
+  "nutritionSectionToolsAndLibrary": "Tools und Bibliothek",
+  "supplement_caffeine": "Koffein",
+  "supplement_creatine_monohydrate": "Kreatin Monohydrat",
+  "manageSupplementsTitle": "Supplements verwalten",
+  "deleted": "Gelöscht",
+  "operationNotAllowed": "Diese Aktion nicht erlaubt.",
+  "emptySupplements": "Noch keine Supplements vorhanden",
+  "undo": "Rückgängig",
+  "deleteSupplementConfirm": "Möchtest du dieses Supplement wirklich löschen? Alle historischen Daten gehen verloren.\n\nTipp: Du kannst stattdessen auch einfach das Tracking beenden, indem du das Supplement bearbeitest.",
+  "fieldRequired": "Pflichtfeld",
+  "unitNotSupported": "Einheit wird nicht unterstützt.",
+  "caffeineUnitLocked": "Bei Koffein ist die Einheit fest: mg.",
+  "caffeineMustBeMg": "Koffein muss in mg erfasst werden.",
+  "tabCatalogSearch": "Katalog",
+  "tabMeals": "Mahlzeiten",
+  "emptyCategory": "Keine Einträge",
+  "searchSectionBase": "Grundnahrungsmittel",
+  "searchSectionOther": "Weitere Treffer",
+  "mealsComingSoonTitle": "Mahlzeiten (in Vorbereitung)",
+  "mealsComingSoonBody": "Bald kannst du eigene Mahlzeiten aus mehreren Lebensmitteln zusammenstellen.",
+  "mealsEmptyTitle": "Keine Mahlzeiten gespeichert",
+  "mealsEmptyBody": "Lege Mahlzeiten an, um mehrere Lebensmittel mit einem Klick einzutragen.",
+  "mealsEmptyBodyWithShortcut": "Nutze im Tagebuch die Option „Als Mahlzeit sichern“ unter deinem Frühstück oder Abendessen, um häufige Lebensmittel-Kombinationen als schnelle Vorlage zu speichern.",
+  "mealsCreateManually": "Mahlzeit manuell erstellen",
+  "saveMealTemplateShortcut": "Als Mahlzeit sichern",
+  "mealsCreate": "Mahlzeit erstellen",
+  "mealsEdit": "Mahlzeit bearbeiten",
+  "mealsDelete": "Mahlzeit löschen",
+  "mealsAddToDiary": "Lebensmittel hinzufügen",
+  "mealNameLabel": "Name der Mahlzeit",
+  "mealNotesLabel": "Notizen",
+  "mealIngredientsTitle": "Zutaten",
+  "mealAddIngredient": "Zutat hinzufügen",
+  "mealIngredientAmountLabel": "Menge",
+  "mealDeleteConfirmTitle": "Mahlzeit löschen",
+  "mealDeleteConfirmBody": "Möchtest du die Mahlzeit '{name}' wirklich löschen? Alle Zutaten werden ebenfalls entfernt.",
+  "mealAddedToDiary": "Mahlzeit '{name}' wurde ins Tagebuch übernommen.",
+  "mealSaved": "Mahlzeit gespeichert.",
+  "mealDeleted": "Mahlzeit gelöscht.",
+  "confirm": "bestätigen",
+  "addMealToDiaryTitle": "Zum Tagebuch hinzufügen",
+  "mealTypeLabel": "Mahlzeit",
+  "amountLabel": "Menge",
+  "mealAddedToDiarySuccess": "Mahlzeit zum Tagebuch hinzugefügt",
+  "error": "Fehler",
+  "mealsViewTitle": "mealsViewTitle",
+  "noNotes": "Keine Notizen",
+  "ingredientsCapsLock": "ZUTATEN",
+  "nutritionSectionLabel": "NÄHRWERTE",
+  "nutritionCalculatedForCurrentAmounts": "für aktuelle Mengen",
+  "startCapsLock": "START",
+  "nutritionHubSubtitle": "Entdecke Einblicke, verfolge Mahlzeiten und erstelle hier bald deinen Ernährungsplan.",
+  "nutritionHubTitle": "Ernährung",
+  "nutrition": "Ernährung",
+  "changeSetTypTitle": "Satztyp ändern",
+  "settingsVisualStyleTitle": "Visueller Stil",
+  "settingsVisualStyleStandard": "Standard (Glas)",
+  "settingsVisualStyleLiquid": "Flüssig (Liquid Glass)",
+  "settingsVisualStyleLiquidDesc": "Runde, schwebende UI-Elemente",
+  "settingsMaterialColorsTitle": "Material-Farben",
+  "settingsMaterialColorsSubtitle": "Verwende dynamische System-Farben (Material You) statt des FITALGO-Markenakzents",
+  "settingsFoodDbSectionTitle": "Lebensmittel-Datenbank",
+  "settingsFoodDbRegionTitle": "Region der Lebensmittel-Datenbank",
+  "settingsFoodDbRegionSubtitle": "Wähle, welche Open-Food-Facts-Region für die Produktsuche verwendet wird.",
+  "settingsFoodDbRegionCurrent": "Aktive Region",
+  "settingsFoodDbRegionDialogTitle": "Region der Lebensmittel-Datenbank auswählen",
+  "settingsFoodDbRegionDialogSubtitle": "Dies ändert die Open-Food-Facts-Katalogquelle für die Produktsuche.",
+  "settingsFoodDbRegionSearchPlaceholder": "Region suchen...",
+  "settingsFoodDbRegionNoResults": "Keine Region gefunden",
+  "settingsFoodDbRegionIssueHint": "Wenn dein Land noch nicht gelistet ist, eröffne gerne ein GitHub-Issue und fordere Unterstützung an.",
+  "settingsFoodDbRegionGermany": "Deutschland (DE)",
+  "settingsFoodDbRegionSwitzerland": "Schweiz (CH)",
+  "settingsFoodDbRegionUnitedStates": "Vereinigte Staaten (US)",
+  "settingsFoodDbRegionFrance": "Frankreich (FR)",
+  "settingsFoodDbRegionItaly": "Italien (IT)",
+  "settingsFoodDbRegionJapan": "Japan (JP)",
+  "settingsFoodDbRegionAustria": "Österreich (AT)",
+  "settingsColorfulMacroBadgesTitle": "Bunte Nährwert-Badges",
+  "settingsColorfulMacroBadgesSubtitle": "Nutzt das farbcodierte Badge-Design aus der KI-Prüfung auch im Tagebuch.",
+  "settingsFoodDbRegionUnitedKingdom": "Vereinigtes Königreich (UK)",
+  "settingsFoodDbRegionChanged": "Region der Lebensmittel-Datenbank auf {region} gesetzt. Änderungen gelten beim nächsten Katalog-Refresh/Import.",
+  "@settingsFoodDbRegionChanged": {
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "searchBaseFoodHint": "Suche Grundnahrungsmittel",
+  "searchNoHits": "Keine Treffer.",
+  "onbSubtitleWelcome": "Dein zentrales Werkzeug für Fitness, Ernährung & Fortschritt.",
+  "onbBodyWelcome": "Wir helfen dir, deine Ziele zu setzen und zu verfolgen. Du kannst Workouts, Ernährung, Supps und Körpermaße effizient protokollieren.",
+  "onbBodyNutritionVisual": "Erfasse Mahlzeiten mit wenigen Klicks. Behalte Kalorien, Makros und Wasser im Blick, um dein Ziel mühelos zu verfolgen.",
+  "onbBodyMeasurementsVisual": "Visualisiere deinen Fortschritt. Der Gewichts- und Umfangsverlauf macht deinen Erfolg sichtbar und motiviert dich.",
+  "onbBodyWorkoutVisual": "Erstelle Routinen und starte dein Training in Sekunden. Protokolliere Sätze, Gewichte und Pausen für maximale Progression.",
+  "onbTitleAppLayout": "Navigation & Quick-Add",
+  "onbBodyAppLayout": "Die Bottom Bar ermöglicht den schnellen Wechsel zwischen den Bereichen. Mit dem großen [+] Button kannst du sofort alles protokollieren.",
+  "dataHubTitle": "Data Hub",
+  "resumeButton": "Fortsetzen",
+  "onboardingWelcomeTitle": "Willkommen bei FITALGO",
+  "onboardingWelcomeSubtitle": "Lass uns dein Profil einrichten, um loszulegen.",
+  "onboardingMissionTitle": "Unsere Mission",
+  "onboardingMissionBody": "FITALGO ist für engagierte Natural-Bodybuilder, die wissenschaftlich fundierten, datengesteuerten Fortschritt verlangen.",
+  "onboardingFeatureWorkoutTitle": "Workout-Tracker",
+  "onboardingFeatureWorkoutBody": "Logge Sätze (RIR/RPE) und verfolge deine Muskel-Regeneration.",
+  "onboardingFeatureTdeeTitle": "Adaptives TDEE",
+  "onboardingFeatureTdeeBody": "Ein integrierter Kalman-Filter berechnet deinen echten Kalorienverbrauch.",
+  "onboardingFeatureNutritionTitle": "Ernährung & Wasser",
+  "onboardingFeatureNutritionBody": "Tracke Makros, Wasser und nutze optionale KI-Bilderkennung.",
+  "onboardingFeaturePrivacyTitle": "100% Privat & Lokal",
+  "onboardingFeaturePrivacyBody": "Keine Accounts, kein Cloud-Zwang. Deine Daten gehören dir.",
+  "onboardingSettingsHint": "Alle Einstellungen können später jederzeit in den Einstellungen geändert werden.",
+  "adaptiveRatePerWeekLabel": "Wöchentliche Zielrate",
+  "onboardingNameTitle": "Wie heißt du?",
+  "onboardingNameLabel": "Dein Name",
+  "onboardingNameError": "Bitte gib deinen Namen ein",
+  "onboardingDobTitle": "Wann bist du geboren?",
+  "onboardingDobLabel": "Geburtsdatum",
+  "onboardingDobError": "Bitte wähle dein Geburtsdatum",
+  "onboardingWeightTitle": "Aktuelles Gewicht",
+  "onboardingWeightLabel": "Gewicht",
+  "onboardingWeightError": "Bitte gib ein gültiges Gewicht ein",
+  "onboardingGoalsTitle": "Deine Ernährungsziele",
+  "onboardingGoalsSubtitle": "Du kannst diese später in den Einstellungen ändern.",
+  "onboardingGoalCalories": "Tagesziel Kalorien (kcal)",
+  "onboardingGoalProtein": "Protein (g)",
+  "onboardingGoalCarbs": "Kohlenhydrate (g)",
+  "onboardingGoalFat": "Fett (g)",
+  "onboardingGoalWater": "Wasser",
+  "onboardingNext": "Weiter",
+  "onboardingBack": "Zurück",
+  "onboardingFinish": "Loslegen",
+  "onboardingAiHealthTitle": "KI & Gesundheit",
+  "onboardingAiHealthSubtitle": "Optionale Einrichtung: Konfiguriere die KI-Mahlzeitenerkennung mit BYOK (Bring Your Own Key) und wähle, welche Gesundheitsdaten FITALGO lesen darf.",
+  "onboardingOpenSettings": "Öffnen",
+  "onboardingUnitSystemTitle": "Wähle dein Einheitensystem",
+  "onboardingUnitSystemSubtitle": "Du kannst dies später in den Einstellungen ändern.",
+  "onboardingUnitMetric": "Metrisch",
+  "onboardingUnitMetricSubtitle": "kg, cm, ml",
+  "onboardingUnitImperial": "Imperial",
+  "onboardingUnitImperialSubtitle": "lbs, in, fl oz",
+  "onboardingHeightLabel": "Größe",
+  "onboardingGenderLabel": "Geschlecht",
+  "onboardingBioDataInfo": "Dein Alter und biologisches Geschlecht bestimmen die basalen Regenerationsfenster deines Muskel-Recovery-Modells und fließen in die Algorithmen deiner Sleep Health Engine ein.",
+  "onboardingFieldCannotBeEmpty": "Dieses Feld darf nicht leer sein.",
+  "onboardingPhysiologicalRangeWarning": "Warnung: Dieser Wert liegt außerhalb des erwarteten physiologischen Bereichs. Unsere sportwissenschaftlichen Analysen und heuristischen Engines sind nicht für extreme Messwerte kalibriert. Wenn dieser Wert beabsichtigt ist, klicke erneut auf 'Weiter', um trotzdem fortzufahren.",
+  "onboardingMeasurementsTitle": "Maße & Baseline",
+  "onboardingMeasurementsSubtitle": "Lege deine aktuelle Ausgangsbasis für die adaptive Empfehlung fest.",
+  "onboardingMeasurementsDisclaimer": "Du kannst dein Gewicht, Körperfett und weitere Messdaten jederzeit im Dashboard eintragen und loggen.",
+  "onboardingWaterNeedLabel": "Wasserbedarf ({unit})",
+  "@onboardingWaterNeedLabel": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "genderMale": "Männlich",
+  "genderFemale": "Weiblich",
+  "genderDiverse": "Divers",
+  "vegan": "Vegan",
+  "vegetarian": "Vegetarisch",
+  "ingredients": "Zutaten",
+  "aiSettingsTitle": "KI-Mahlzeitenerkennung",
+  "aiSettingsDescription": "KI-basierte Mahlzeitenerkennung konfigurieren.",
+  "aiProviderSection": "KI-Anbieter",
+  "aiProviderLabel": "Anbieter",
+  "aiApiKeySection": "API-Schlüssel",
+  "aiApiKeyLabel": "API-Schlüssel",
+  "aiApiKeyHint": "API-Schlüssel hier einfügen",
+  "aiSaveKey": "Speichern",
+  "aiTestConnection": "Test",
+  "aiTestSuccess": "Verbindung erfolgreich!",
+  "aiKeySaved": "API-Schlüssel sicher gespeichert.",
+  "aiPrivacySection": "Datenschutz",
+  "aiPrivacyDisclosure": "Bilder, Texte und erzeugte Prompts werden nur an den gewählten KI-Anbieter gesendet, wenn du eine KI-Aktion nutzt. Speicherung und Verarbeitung beim Anbieter richten sich nach dessen Bedingungen. Dein API-Schlüssel wird verschlüsselt nur auf diesem Gerät gespeichert.",
+  "aiMealCapture": "KI-Mahlzeit",
+  "aiCaptureTitle": "KI-Mahlzeitenerkennung",
+  "aiCaptureTabPhoto": "Foto",
+  "aiCaptureTabText": "Text",
+  "aiCapturePhotoHint": "Mache oder wähle bis zu 4 Fotos deiner Mahlzeit.",
+  "aiCaptureTextHint": "Beschreibe deine Mahlzeit (z.B. \"Gegrilltes Hähnchen mit Reis und Salat\")...",
+  "aiAnalyzeButton": "Analysieren",
+  "aiAnalyzing": "Mahlzeit wird analysiert...",
+  "aiReviewTitle": "Vorschläge prüfen",
+  "aiReviewFoundItems": "KI hat {count} Zutaten erkannt",
+  "@aiReviewFoundItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "aiReviewNoMatch": "Kein Treffer — tippe zum Suchen",
+  "aiReviewConfidence": "Konfidenz",
+  "aiReviewAddItem": "Zutat manuell hinzufügen",
+  "aiReviewReplaceItem": "Zutat ersetzen",
+  "aiReviewSaveToDiary": "Ins Tagebuch speichern",
+  "aiReviewFeedbackHint": "Beschreibe, was die KI falsch erkannt hat...",
+  "aiReviewRetryButton": "Mit Korrektur erneut versuchen",
+  "aiReviewFeedbackSection": "Korrektur",
+  "aiErrorNoKey": "Kein API-Schlüssel konfiguriert. Bitte unter Einstellungen → KI-Mahlzeitenerkennung eingeben.",
+  "aiErrorNetwork": "Netzwerkfehler. Bitte Verbindung prüfen und erneut versuchen.",
+  "aiErrorAuth": "Authentifizierung fehlgeschlagen. Bitte API-Schlüssel prüfen.",
+  "aiErrorParse": "KI-Antwort konnte nicht verarbeitet werden. Bitte erneut versuchen.",
+  "aiErrorRateLimit": "Zu viele Anfragen. Bitte kurz warten.",
+  "aiEnableTitle": "KI-Funktionen aktivieren",
+  "aiEnableSubtitle": "Ermöglicht die Nutzung von KI zur Mahlzeitenerkennung. Bei Deaktivierung werden alle KI-Buttons in der App ausgeblendet.",
+  "aiCustomInstructionsTitle": "Globale KI-Anweisungen",
+  "aiCustomInstructionsSubtitle": "Gib der KI feste Regeln mit (z.B. Allergien, No-Go-Foods wie 'keine Bowls' oder Intoleranzen), die bei jeder Mahlzeiten-Erfassung beachtet werden sollen.",
+  "aiValidationNoMatchedItemsSaveYet": "Noch keine zugeordneten Einträge können gespeichert werden.",
+  "aiValidationNoMatchedIngredientsSaveYet": "Noch keine zugeordneten Zutaten können gespeichert werden.",
+  "aiValidationSomeItemsNeedReviewTitle": "Einige Einträge müssen geprüft werden",
+  "aiValidationSomeIngredientsNeedReviewTitle": "Einige Zutaten müssen geprüft werden",
+  "aiValidationSaveMatchedItemsButton": "Zuordnete Einträge speichern",
+  "aiValidationSaveMatchedIngredientsButton": "Zuordnete Zutaten speichern",
+  "aiValidationValidationPassedTitle": "Validierung bestanden",
+  "aiValidationReviewSuggestedTitle": "Überprüfung empfohlen",
+  "aiValidationMacroFitValidatedTitle": "Makro-Fit bestätigt",
+  "aiValidationNeedsReviewTitle": "Prüfung nötig",
+  "aiValidationRepairLimitReachedReview": "Automatische Reparaturgrenze erreicht. Bitte vor dem Speichern prüfen.",
+  "aiValidationRecentMealContextIncluded": "Der Kontext letzter Mahlzeiten wurde einbezogen.",
+  "aiValidationGeneratedWithoutRecentMealHistory": "Ohne Verlauf letzter Mahlzeiten erzeugt.",
+  "aiValidationApiKeyRequiredTitle": "API-Schlüssel erforderlich",
+  "aiValidationScoreLabel": "Punktzahl {score}/100",
+  "@aiValidationScoreLabel": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "aiValidationDeltaSummary": "Differenz: {kcalDelta} kcal · {proteinDelta}g Protein · {carbsDelta}g Kohlenhydrate · {fatDelta}g Fett",
+  "@aiValidationDeltaSummary": {
+    "placeholders": {
+      "kcalDelta": {
+        "type": "int"
+      },
+      "proteinDelta": {
+        "type": "int"
+      },
+      "carbsDelta": {
+        "type": "int"
+      },
+      "fatDelta": {
+        "type": "int"
+      }
+    }
+  },
+  "aiValidationPartialSaveItemsMessage": "{unmatchedCount, plural, =1{1 Eintrag hat keinen Treffer in der lokalen Datenbank und wird nicht gespeichert.} other{{unmatchedCount} Einträge haben keinen Treffer in der lokalen Datenbank und werden nicht gespeichert.}} Die {matchedCount} zugeordneten Einträge speichern?",
+  "@aiValidationPartialSaveItemsMessage": {
+    "placeholders": {
+      "unmatchedCount": {
+        "type": "int"
+      },
+      "matchedCount": {
+        "type": "int"
+      }
+    }
+  },
+  "aiValidationPartialSaveIngredientsMessage": "{unmatchedCount, plural, =1{1 Zutat hat keinen Treffer in der lokalen Datenbank und wird nicht gespeichert.} other{{unmatchedCount} Zutaten haben keinen Treffer in der lokalen Datenbank und werden nicht gespeichert.}} Die {matchedCount} zugeordneten Zutaten speichern?",
+  "@aiValidationPartialSaveIngredientsMessage": {
+    "placeholders": {
+      "unmatchedCount": {
+        "type": "int"
+      },
+      "matchedCount": {
+        "type": "int"
+      }
+    }
+  },
+  "aiValidationEmptyItemName": "Ein Eintrag hat keinen Lebensmittelnamen.",
+  "aiValidationDuplicateItemMerged": "Doppelte Einträge für \"{name}\" wurden vor der Validierung zusammengeführt.",
+  "@aiValidationDuplicateItemMerged": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "aiValidationInvalidQuantity": "Die Menge muss größer als 0 g sein.",
+  "aiValidationTinyQuantity": "Die Menge ist sehr klein; bitte die Grammangabe prüfen.",
+  "aiValidationExtremeQuantity": "Die Menge ist für ein einzelnes Mahlzeiten-Element unrealistisch hoch.",
+  "aiValidationLargeQuantity": "Die Menge ist ungewöhnlich groß; bitte die Grammangabe prüfen.",
+  "aiValidationLowAiConfidence": "Die KI-Konfidenz für diesen Eintrag ist niedrig.",
+  "aiValidationUnmatchedItem": "Kein Treffer in der lokalen Datenbank gefunden.",
+  "aiValidationWeakDbMatch": "Der Datenbank-Treffer ist schwach.",
+  "aiValidationPartialDbMatch": "Der Datenbank-Treffer ist teilweise passend.",
+  "aiValidationAmbiguousDbMatch": "Mehrere lokale Datenbank-Treffer wirken ähnlich plausibel.",
+  "aiValidationStateMismatch": "Der Zustand des KI-Eintrags passt möglicherweise nicht zum Datenbankeintrag.",
+  "aiValidationZeroNutritionMatch": "Der zugeordnete Datenbankeintrag enthält keine nutzbaren Nährwertdaten.",
+  "aiValidationImplausibleFoodDensity": "Das zugeordnete Lebensmittel hat ungewöhnlich viele kcal pro 100 g.",
+  "aiValidationMacroEnergyMismatch": "Die Makros des zugeordneten Lebensmittels passen nicht gut zu den kcal.",
+  "aiValidationImplausibleItemNutrition": "Die Nährwerte für diese Menge sind ungewöhnlich hoch.",
+  "aiValidationEmptyMeal": "Die KI hat keine Mahlzeiten-Elemente zurückgegeben.",
+  "aiValidationAllItemsUnmatched": "Kein Element konnte der lokalen Lebensmitteldatenbank zugeordnet werden.",
+  "aiValidationPartialUnmatchedItems": "{count, plural, =1{1 Element kann erst gespeichert werden, wenn es zugeordnet ist.} other{{count} Elemente können erst gespeichert werden, wenn sie zugeordnet sind.}}",
+  "@aiValidationPartialUnmatchedItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "aiValidationZeroTotalKcal": "Die zugeordneten Elemente ergeben 0 kcal.",
+  "aiValidationCaptureTotalKcalExtreme": "Die Gesamt-kcal sind für eine erfasste Mahlzeit unrealistisch hoch.",
+  "aiValidationCaptureTotalKcalHigh": "Die Gesamt-kcal sind ungewöhnlich hoch; bitte die Portionen prüfen.",
+  "aiValidationMacroTotalExtreme": "Die Gesamt-Makros sind unrealistisch hoch.",
+  "aiValidationMacroTotalHigh": "Die Gesamt-Makros sind ungewöhnlich hoch; bitte die Portionen prüfen.",
+  "aiValidationTargetKcalMismatch": "Die Kalorien weichen um {delta} kcal vom Ziel ab.",
+  "@aiValidationTargetKcalMismatch": {
+    "placeholders": {
+      "delta": {
+        "type": "int"
+      }
+    }
+  },
+  "aiValidationTargetProteinMismatch": "Das Protein weicht um {delta} g vom Ziel ab.",
+  "@aiValidationTargetProteinMismatch": {
+    "placeholders": {
+      "delta": {
+        "type": "int"
+      }
+    }
+  },
+  "aiValidationTargetCarbsMismatch": "Die Kohlenhydrate weichen um {delta} g vom Ziel ab.",
+  "@aiValidationTargetCarbsMismatch": {
+    "placeholders": {
+      "delta": {
+        "type": "int"
+      }
+    }
+  },
+  "aiValidationTargetFatMismatch": "Das Fett weicht um {delta} g vom Ziel ab.",
+  "@aiValidationTargetFatMismatch": {
+    "placeholders": {
+      "delta": {
+        "type": "int"
+      }
+    }
+  },
+  "aiValidationUnknownIssue": "Validierungsproblem: {code}",
+  "@aiValidationUnknownIssue": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "currentlyTracking": "Aktuell",
+  "currentlyTrackingDesc": "In der täglichen Übersicht anzeigen",
+  "filter3Months": "3 Monate",
+  "filter6Months": "6 Monate",
+  "sectionConsistency": "Konsistenz & Frequenz",
+  "metricsWorkoutsWeek": "Workouts (Woche)",
+  "metricsCurrentStreak": "Aktueller Streak",
+  "metricsActiveWeeks": "Wochen aktiv",
+  "placeholderCalendarHeatmap": "Kalender Heatmap",
+  "consistencyTrackerTitle": "Konsistenz Tracker",
+  "consistencyTrackerComingSoon": "Konsistenz & Habit Tracker (In Kürze)",
+  "sectionMuscleVolume": "Muskelgruppen & Volumen",
+  "metricsTopTrained": "Oft trainiert",
+  "metricsMostNeglected": "Vernachlässigt",
+  "placeholderMuscleHeatmap": "Muskelgruppen Heatmap",
+  "muscleAnalyticsTitle": "Muskelgruppen Analyse",
+  "muscleAnalyticsComingSoon": "Muskelvolumen & Heatmaps (In Kürze)",
+  "sectionPerformance": "Leistung & PRs",
+  "metricsRecentPrs": "Aktuelle PRs",
+  "metricsVolumeLifted": "Bewegtes Gewicht",
+  "metricsMostImproved": "Größte Steigerung",
+  "exerciseAnalyticsTitle": "Übungs-Analyse",
+  "exerciseAnalyticsSubtitle": "Spezifische Übungen suchen & analysieren",
+  "prDashboardTitle": "PR Dashboard",
+  "prDashboardComingSoon": "Rekorde & Fortschritte (In Kürze)",
+  "exerciseAnalyticsComingSoon": "Übungssuche & Trends (In Kürze)",
+  "sectionRecovery": "Erholung",
+  "metricsMuscleReadiness": "Muskel-Bereitschaft",
+  "recoveryTrackerTitle": "Erholungs-Tracker",
+  "recoveryTrackerComingSoon": "Muskel-Bereitschaft & Ermüdung (In Kürze)",
+  "recoveryOverallMostlyRecovered": "Überwiegend erholt",
+  "recoveryOverallMixed": "Gemischter Erholungszustand",
+  "recoveryOverallSeveralRecovering": "Mehrere Muskelgruppen sind noch in Erholung",
+  "recoveryOverallInsufficientData": "Noch nicht genug Daten für eine Erholungs-Einschätzung",
+  "recoveryHubCountsSummary": "In Erholung: {recovering}  Bereit: {ready}  Frisch: {fresh}",
+  "@recoveryHubCountsSummary": {
+    "placeholders": {
+      "recovering": {
+        "type": "int"
+      },
+      "ready": {
+        "type": "int"
+      },
+      "fresh": {
+        "type": "int"
+      }
+    }
+  },
+  "recoveryHubNoDataSummary": "Tracke weitere Workouts, um Erholungs-Einblicke freizuschalten.",
+  "recoveryByMuscleTitle": "Erholung je Muskel",
+  "recoveryStateRecovering": "In Erholung",
+  "recoveryStateReady": "Bereit",
+  "recoveryStateFresh": "Frisch",
+  "recoveryStateUnknown": "Unbekannt",
+  "recoveryLastLoadedHours": "Zuletzt signifikant belastet: vor {hours} h",
+  "@recoveryLastLoadedHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "recoveryFatigueContextHigh": "Ermüdungskontext: hohe Session-Ermüdung",
+  "recoveryFatigueContextBaseline": "Ermüdungskontext: normale Session-Ermüdung",
+  "recoveryExplanationWithHighFatigue": "{muscle}: zuletzt vor {hours} h signifikant belastet, mit hoher Session-Ermüdung.",
+  "@recoveryExplanationWithHighFatigue": {
+    "placeholders": {
+      "muscle": {
+        "type": "String"
+      },
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "recoveryExplanationBasic": "{muscle}: zuletzt vor {hours} h signifikant belastet.",
+  "@recoveryExplanationBasic": {
+    "placeholders": {
+      "muscle": {
+        "type": "String"
+      },
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "recoveryHeuristicDisclaimer": "Dies ist eine konservative Heuristik auf Basis kürzlich signifikanter Belastung und Session-Anstrengung. Keine medizinische Erholungs-Messung.",
+  "recoveryReadinessLabel": "Bereitschaft",
+  "recoveryRecentLoad": "Letzte Belastung: {sets} äquivalente Sätze",
+  "@recoveryRecentLoad": {
+    "placeholders": {
+      "sets": {
+        "type": "String"
+      }
+    }
+  },
+  "recoveryLastLoadPressure": "Letzter Belastungsdruck: {level}",
+  "@recoveryLastLoadPressure": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "recoveryPressureLow": "niedrig",
+  "recoveryPressureModerate": "moderat",
+  "recoveryPressureHigh": "hoch",
+  "recoveryPressureVeryHigh": "sehr hoch",
+  "recoveryCurrentWindow": "Aktuelles Zeitfenster: erholt sich bis ca. {recoveringUpper} h, bereit bis ca. {readyUpper} h.",
+  "@recoveryCurrentWindow": {
+    "placeholders": {
+      "recoveringUpper": {
+        "type": "int"
+      },
+      "readyUpper": {
+        "type": "int"
+      }
+    }
+  },
+  "recoveryWindowHeuristic": "Aktuelles Zeitfenster: erholt sich bis ca. {from} h, bereit bis ca. {to} h.",
+  "@recoveryWindowHeuristic": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "recoveryRadarHeuristicCaption": "Radar-Überblick zur aktuellen Bereitschaft je Muskel. Die Status-Badges bleiben das wichtigste Signal.",
+  "recoveryNoDataBody": "Es wurden noch nicht genug signifikante Trainingsbelastungen erfasst, um die Muskel-Erholung einzuordnen.",
+  "sectionBodyNutrition": "Körper & Ernährung",
+  "statisticsSectionTraining": "Training",
+  "statisticsSectionBody": "Körper",
+  "statisticsEnableStepTrackingHint": "Schritt-Tracking in den Einstellungen aktivieren",
+  "statisticsNoStepDataYet": "Noch keine Schrittdaten",
+  "statisticsTotalSteps": "Gesamtschrittzahl",
+  "statisticsLast7Days": "Letzte 7 Tage",
+  "statisticsLast30Days": "Letzte 30 Tage",
+  "statisticsLast3Months": "Letzte 3 Monate",
+  "statisticsLast6Months": "Letzte 6 Monate",
+  "metricsCurrentWeight": "Aktuelles Gewicht",
+  "metricsAvgCalories": "Ø Kalorien",
+  "placeholderWeightTrend": "Gewichts-Trend Diagramm",
+  "exerciseAnalyticsPrsLabel": "PERSÖNLICHE REKORDE",
+  "exerciseAnalyticsTrendsLabel": "TRENDS",
+  "exerciseAnalyticsNoData": "Keine aufgezeichneten Daten für diese Übung.",
+  "exerciseAnalyticsNotEnoughData": "Nicht genug Daten",
+  "exerciseAnalyticsChartWeight": "Gewicht im Zeitverlauf (kg)",
+  "exerciseAnalyticsChartVolume": "Volumen im Zeitverlauf (kg)",
+  "exerciseAnalyticsChartSets": "Sätze im Zeitverlauf",
+  "exerciseMetricMaxWeight": "Max. Gewicht",
+  "exerciseMetricVolume": "Volumen",
+  "exerciseMetricEst1RM": "Schätz. 1RM",
+  "prBannerBestMaxWeight": "Bestes Max. Gewicht",
+  "prBannerBestVolumeSet": "Bestes Volumen-Set",
+  "prBannerBest1RM": "Bestes 1RM",
+  "newPersonalRecordLabel": "Neuer persönlicher Rekord",
+  "prBadgeTooltip": "Neuer persönlicher Rekord!",
+  "workoutSummaryNewRecordsTitle": "Neue Rekorde",
+  "allTimeRecordsLabel": "Allzeit-Rekorde",
+  "recentActivityLabel": "Letzte Aktivität",
+  "prsByRepRangeLabel": "Bestes Set nach Wiederholungsbereich",
+  "volumeAnalyticsTitle": "Volumen-Analyse",
+  "weeklyTonnageLabel": "Wöchentliches Tonnage",
+  "volumeByMuscleLabel": "Nach Muskelgruppe",
+  "topExercisesLabel": "Top-Übungen",
+  "thisWeekLabel": "Diese Woche",
+  "avgPerWeekLabel": "Ø / Woche",
+  "streakLabel": "Serie",
+  "trainingCalendarLabel": "Trainingskalender",
+  "workoutsPerWeekLabel": "Trainings pro Woche",
+  "totalWorkoutsLabel": "Gesamt",
+  "weeksLabel": "Wochen",
+  "tonnageKgLabel": "Tonnage (kg)",
+  "noWorkoutDataLabel": "Noch keine Daten. Starte ein Training, um Statistiken zu sehen.",
+  "analyticsSectionVolumeMuscles": "Volumen & Muskelgruppen",
+  "analyticsSectionPerformanceRecords": "Leistung & Rekorde",
+  "analyticsTopVolume": "Top trainiert",
+  "analyticsLowestVolume": "Niedrigstes Volumen",
+  "analyticsRecentRecords": "Aktuelle Rekorde",
+  "analyticsPerfWithReps": "{weight} kg x {reps}",
+  "@analyticsPerfWithReps": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      },
+      "reps": {
+        "type": "int"
+      }
+    }
+  },
+  "analyticsKgThisWeek": "kg (diese Woche)",
+  "analyticsRecoverySummary": "3 in Erholung, 8 belastbar",
+  "analyticsViewDetails": "Details ansehen",
+  "analyticsRepRangeSuffix": " Wdh.",
+  "analyticsNoRecordYet": "Noch kein Rekord",
+  "analyticsNotableImprovements": "Bemerkenswerte Verbesserungen",
+  "analyticsNoPrTrendInWindow": "In diesem Zeitraum gibt es noch keinen klaren Rekordtrend.",
+  "analyticsE1rmProgress": "e1RM {previous} -> {recent} kg",
+  "@analyticsE1rmProgress": {
+    "placeholders": {
+      "previous": {
+        "type": "String"
+      },
+      "recent": {
+        "type": "String"
+      }
+    }
+  },
+  "analyticsUnitKg": "kg",
+  "analyticsUnitSets": "Sätze",
+  "analyticsViewLabel": "Ansicht",
+  "analyticsViewWeek": "Woche",
+  "analyticsViewMonth": "Monat",
+  "analyticsViewByExercise": "Nach Übung",
+  "analyticsViewByMuscle": "Nach Muskelgruppe",
+  "analyticsMetricLabel": "Messwert",
+  "analyticsMovedWeightKg": "Bewegtes Gewicht (kg)",
+  "analyticsWorkSets": "Arbeitssätze",
+  "analyticsVolumeContextWithSets": "Bewegtes Gewicht = Gewicht x Wiederholungen. Für zählbasierte Belastung kannst du auf Arbeitssätze wechseln.",
+  "analyticsVolumeContextTonnageOnly": "Diese Ansicht zeigt bewegtes Gewicht (Gewicht x Wiederholungen).",
+  "analyticsKpisHeader": "Kennzahlen",
+  "analyticsTrainingDaysPerWeek": "Trainingstage / Woche",
+  "analyticsLast4Weeks": "letzte 4 Wochen",
+  "analyticsRhythm": "Rhythmus",
+  "analyticsVsPrior4Weeks": "gegenüber den 4 Wochen davor",
+  "analyticsRollingConsistency": "Rollierende Konsistenz",
+  "analyticsWeeksAtLeast2Workouts": "Wochen mit mindestens 2 Einheiten",
+  "analyticsCalendarExplainer": "Die Farbdichte zeigt Einheiten pro Tag. Dadurch dient der Kalender als echte Konsistenz-Ansicht.",
+  "analyticsSelectDayPrompt": "Wähle einen Tag aus, um die Anzahl der Einheiten zu sehen.",
+  "analyticsSelectedDayWorkouts": "{date}: {count} Einheiten",
+  "@analyticsSelectedDayWorkouts": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "analyticsTotalSessions": "Gesamte Einheiten",
+  "analyticsPlaceholderWeightValue": "82,5",
+  "analyticsPlaceholderWeightTrend": "kg (-0,5)",
+  "analyticsPlaceholderCaloriesValue": "2.450",
+  "analyticsPlaceholderCaloriesUnit": "kcal/Tag",
+  "analyticsMuscleWeeklySets": "Wöchentliche Sätze",
+  "analyticsMuscleTopFrequency": "Top-Frequenz",
+  "analyticsPerWeekAbbrev": "Woche",
+  "analyticsKeepTrackingUnlockInsights": "Weiter tracken, um Einblicke freizuschalten.",
+  "analyticsGuidanceNoClearWeakPoint": "Hinweis: Kein klarer Schwachpunkt in diesem Zeitraum.",
+  "analyticsGuidanceLowerEmphasis": "Hinweis: Zuletzt geringere Betonung bei {muscles}.",
+  "@analyticsGuidanceLowerEmphasis": {
+    "placeholders": {
+      "muscles": {
+        "type": "String"
+      }
+    }
+  },
+  "analyticsPeriodLabel": "Zeitraum",
+  "analyticsEquivalentSetsExplainer": "Äquivalente Arbeitssätze nutzen Primär x1.0 und Sekundär x0.3. Frequenz zählt nur Tage mit >= 1.0 äquivalenten Sätzen.",
+  "analyticsWeeklySetsByMuscle": "Wöchentliche Sätze je Muskel",
+  "analyticsFrequencyByMuscle": "Frequenz je Muskel",
+  "analyticsRecentDistributionHeatmap": "Aktuelle Verteilungs-Heatmap",
+  "analyticsRadarOverviewTitle": "Radar-Überblick",
+  "analyticsRadarVolumeCaption": "Zeigt die relative Volumenverteilung über Muskelgruppen für eine schnelle Übersicht.",
+  "analyticsGuidanceTitle": "Hinweise",
+  "analyticsGuidanceDirectionalDisclaimer": "Dies ist ein richtungsweisender Hinweis auf Basis deiner letzten Satzverteilung, keine absolute Diagnose.",
+  "analyticsGuidanceSoftenedDisclaimer": "Hinweise werden bewusst abgeschwächt, bis genug Daten vorliegen.",
+  "analyticsWeekTotalEquivalentSets": "Wochensumme: {value} äquivalente Sätze",
+  "@analyticsWeekTotalEquivalentSets": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "analyticsFrequencyRuleFooter": "Frequenz zählt nur Tage, an denen der Muskel >= 1.0 äquivalente Sätze erreicht.",
+  "liveWorkoutE1rmCurrentSet": "e1RM {value} kg",
+  "@liveWorkoutE1rmCurrentSet": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "liveWorkoutE1rmBestSession": "Beste e1RM in dieser Session: {value} kg",
+  "@liveWorkoutE1rmBestSession": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "liveWorkoutE1rmVsLastSession": "vs letzte Session: {delta} kg",
+  "@liveWorkoutE1rmVsLastSession": {
+    "placeholders": {
+      "delta": {
+        "type": "String"
+      }
+    }
+  },
+  "bodyNutritionCorrelationTitle": "Körper & Ernährung Trends",
+  "metricsWeightChange": "Gewichtsänderung",
+  "analyticsKcalPerDay": "kcal/Tag",
+  "analyticsDaysWithWeightData": "Tage mit Gewicht",
+  "analyticsDayUnitLabel": "Tage",
+  "analyticsPerDayLabel": "pro Tag",
+  "analyticsEffectiveRangeLabel": "Effektiver Bereich",
+  "analyticsAxisXLabel": "X",
+  "analyticsAxisYLabel": "Y",
+  "analyticsHighConfidenceLabel": "Muster mit höherer Verlässlichkeit",
+  "analyticsLowConfidenceLabel": "Muster mit niedrigerer Verlässlichkeit",
+  "analyticsObservedPatternLabel": "Beobachtetes Muster",
+  "analyticsBodyNutritionTrendContext": "Gewicht und Kalorien im Zeitverlauf",
+  "analyticsBodyNutritionTrendContextHint": "Das Diagramm skaliert beide Reihen auf denselben Platz; Tooltips zeigen die Rohwerte in kg und kcal.",
+  "analyticsBodyNutritionNormalizedHint": "Das Diagramm skaliert Gewicht und Kalorien auf denselben Platz; Tooltips zeigen die Rohwerte in kg und kcal.",
+  "analyticsBodyNutritionTotalWeightLabel": "Gesamtgewicht (kg)",
+  "analyticsBodyNutritionTotalCaloriesLabel": "Gesamtkalorien (kcal)",
+  "analyticsWeightTrendLabel": "Gewicht (kg)",
+  "analyticsCaloriesTrendLabel": "Kalorien (kcal)",
+  "analyticsInterpretationTitle": "Interpretation",
+  "analyticsBodyNutritionConfidenceHighHint": "Die Datenabdeckung in diesem Bereich ist stark genug für eine verlässlichere Muster-Einordnung.",
+  "analyticsBodyNutritionConfidenceModerateHint": "Die Datenabdeckung ist mittel. Nützlich als Kontext, aber weiteres Logging erhöht die Verlässlichkeit.",
+  "analyticsBodyNutritionConfidenceLowHint": "Die Datenabdeckung in diesem Bereich ist noch begrenzt, daher als frühen Kontext lesen.",
+  "analyticsBodyNutritionLowConfidenceNudge": "Regelmäßiges Logging von Gewicht und Kalorien verbessert die Verlässlichkeit.",
+  "analyticsBodyNutritionInterpretationConfidenceHigh": "Interpretations-Verlässlichkeit: höher. Als Trend-Kontext nutzen, nicht als direkten Ursache-Beleg.",
+  "analyticsBodyNutritionInterpretationConfidenceLow": "Interpretations-Verlässlichkeit: niedriger. Als frühes Muster-Signal nutzen und weiter tracken.",
+  "analyticsCorrelationDisclaimer": "Diese Ansicht liefert Trend-Kontext. Sie beweist nicht, dass Kalorienveränderungen direkt Gewichtsveränderungen verursacht haben.",
+  "analyticsInsightStableWeightCaloriesUp": "Der Gewichtstrend ist stabil, während die durchschnittlichen Kalorien gestiegen sind.",
+  "analyticsInsightWeightUpCaloriesUp": "Das Gewicht zeigt einen Aufwärtstrend zusammen mit höherer durchschnittlicher Kalorienaufnahme.",
+  "analyticsInsightCaloriesDownWeightStable": "Die jüngste Kalorienreduktion hat den Gewichtstrend noch nicht klar verändert.",
+  "analyticsInsightWeightDownCaloriesDown": "Das Gewicht zeigt einen Abwärtstrend zusammen mit niedrigerer durchschnittlicher Kalorienaufnahme.",
+  "analyticsInsightMixedPattern": "Gewichts- und Kalorientrends sind gemischt und noch nicht klar einzuordnen.",
+  "analyticsInsightNotEnoughData": "Noch nicht genug konsistente Daten für eine sinnvolle Trend-Einschätzung.",
+  "analyticsModerateConfidenceLabel": "Muster mit mittlerer Verlässlichkeit",
+  "analyticsInsufficientConfidenceLabel": "Unzureichende Daten-Verlässlichkeit",
+  "analyticsTrendRising": "Steigend",
+  "analyticsTrendFalling": "Fallend",
+  "analyticsTrendStable": "Stabil",
+  "analyticsTrendUnclear": "Unklar",
+  "analyticsRelationshipAlignedCut": "Niedrigere Kalorien und fallendes Gewicht sind konsistent.",
+  "analyticsRelationshipAlignedBulk": "Höhere Kalorien und steigendes Gewicht sind konsistent.",
+  "analyticsRelationshipStableMaintenance": "Gewicht und Kalorien wirken insgesamt stabil.",
+  "analyticsRelationshipMixed": "Signale sind gemischt oder verzögert.",
+  "analyticsRelationshipInsufficient": "Noch nicht genug konsistente Überlappung für eine klare Einordnung.",
+  "analyticsBasedOnDataCoverage": "Basierend auf {weightDays} Gewichtseinträgen und {calorieDays} Kalorientagen",
+  "@analyticsBasedOnDataCoverage": {
+    "placeholders": {
+      "weightDays": {
+        "type": "int"
+      },
+      "calorieDays": {
+        "type": "int"
+      }
+    }
+  },
+  "restTimerNotificationTitle": "Pause beendet",
+  "restTimerNotificationBody": "Dein Pausentimer ist abgelaufen. Bereit für den nächsten Satz.",
+  "onboardingContinueSetup": "Profil einrichten",
+  "onboardingRestoreFromBackup": "Aus Backup wiederherstellen",
+  "onboardingRestoreImporting": "Backup wird importiert...",
+  "onboardingRestoreSuccess": "Backup erfolgreich wiederhergestellt!",
+  "onboardingRestoreFailed": "Import fehlgeschlagen. Bitte prüfe die Datei und versuche es erneut.",
+  "finishWorkoutTitleLabel": "Workout-Titel",
+  "finishWorkoutNotesLabel": "Notizen (optional)",
+  "finishWorkoutNotesHint": "Wie lief das Workout?",
+  "sleepSectionTitle": "Schlaf",
+  "sleepSectionSubtitleDayEntry": "Tagesübersicht und Detail-Ansichten",
+  "sleepSectionSubtitleAllEntry": "Tages-, Wochen- und Monatsansicht sind über diesen Einstieg verfügbar",
+  "sleepScopeDay": "Tag",
+  "sleepScopeWeek": "Woche",
+  "sleepScopeMonth": "Monat",
+  "sleepWeekSummaryTitle": "Wochenübersicht",
+  "sleepMonthSummaryTitle": "Monatsübersicht",
+  "sleepSleepWindowTitle": "Schlaffenster",
+  "sleepDailyScoreTitle": "Tages-Score",
+  "sleepMonthDailyScoreStatesTitle": "Tägliche Score-Zustände",
+  "sleepMeanScoreLabel": "Durchschnittlicher Score: {value}",
+  "@sleepMeanScoreLabel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "sleepHubScoreLabel": "Schlaf-Score",
+  "sleepHubAverageLabel": "Durchschnitt",
+  "sleepHubBedtimeLabel": "Schlafenszeit",
+  "sleepHubInterruptionsLabel": "Unterbrechungen",
+  "sleepHubInterruptionsSummary": "{count} Wachphasen, {duration} gesamt",
+  "@sleepHubInterruptionsSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "sleepWeekdayAvgDurationLabel": "Durchschnitt Werktage: {value}",
+  "@sleepWeekdayAvgDurationLabel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "sleepWeekendAvgDurationLabel": "Durchschnitt Wochenende: {value}",
+  "@sleepWeekendAvgDurationLabel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "sleepWeekNoScoredNights": "In dieser Woche sind noch keine bewerteten Schlafnächte verfügbar.",
+  "sleepMonthNoScoredNights": "In diesem Monat sind noch keine bewerteten Schlafnächte verfügbar.",
+  "sleepSettingsSectionTitle": "Schlaf",
+  "sleepEnableTrackingTitle": "Schlaf-Tracking aktivieren",
+  "sleepEnableTrackingSubtitle": "Schlaf- und nächtliche Herzfrequenzdaten aus Health Connect / HealthKit lesen",
+  "sleepHealthConnectionStatusTitle": "Status der Gesundheitsverbindung",
+  "sleepRequestAccessTitle": "Zugriff anfordern",
+  "sleepRequestAccessSubtitle": "Schlaf-/Herzfrequenz-Berechtigungen anfordern oder erneut anfordern",
+  "sleepImportNowTitle": "Schlafdaten jetzt importieren",
+  "sleepImportNowSubtitle": "Importiert alle verfügbaren Schlafdaten (alle Zeiten)",
+  "sleepRawImportsTitle": "Rohimporte anzeigen",
+  "sleepRawImportsSubtitle": "Zeigt aktuelle Health-Connect-Payloads",
+  "sleepDataStatusTitle": "Datenstatus",
+  "sleepDataStatusSubtitle": "Berechtigungen erteilt. Wenn noch kein Schlaf angezeigt wird, unten manuell importieren.",
+  "sleepNoPermissionTitle": "Keine Berechtigung",
+  "sleepNoPermissionSubtitle": "Schlaf- und Herzfrequenz-Berechtigungen sind für den Import erforderlich.",
+  "sleepFeatureUnavailableTitle": "Funktion nicht verfügbar",
+  "sleepFeatureUnavailableSubtitle": "Der Schlafimport ist auf diesem Gerät nicht verfügbar oder Health Connect ist nicht installiert.",
+  "sleepNoRawImportsFound": "Es wurden noch keine Schlaf-Rohimporte gefunden.",
+  "sleepRawImportsSheetTitle": "Schlaf-Rohimporte (neueste)",
+  "sleepImportFinishedSessions": "Schlafimport abgeschlossen ({count} Sitzungen).",
+  "@sleepImportFinishedSessions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sleepImportUnavailableCheckPermissions": "Schlafimport nicht verfügbar. Berechtigungen prüfen.",
+  "sleepStatusChecking": "Berechtigungsstatus wird geprüft…",
+  "sleepStatusReady": "Bereit",
+  "sleepStatusDenied": "Abgelehnt",
+  "sleepStatusPartial": "Teilzugriff",
+  "sleepStatusUnavailable": "Auf diesem Gerät nicht verfügbar",
+  "sleepStatusNotInstalled": "Health Connect nicht installiert",
+  "sleepStatusTechnicalError": "Technischer Fehler",
+  "sleepConnectHealthDataTitle": "Gesundheitsdaten verbinden",
+  "sleepConnectHealthDataMessage": "Verbinde HealthKit oder Health Connect, um Schlafdaten zu importieren.",
+  "sleepPermissionDeniedTitle": "Berechtigung verweigert",
+  "sleepPermissionDeniedMessage": "Schlaf-Berechtigungen sind verweigert. Öffne die Einstellungen, um Zugriff zu gewähren.",
+  "sleepSourceUnavailableTitle": "Quelle nicht verfügbar",
+  "sleepSourceUnavailableMessage": "Die Schlafdatenquelle ist auf diesem Gerät nicht verfügbar oder nicht installiert.",
+  "sleepEmptyDayNoData": "Für diesen Tag sind keine Schlafdaten verfügbar.",
+  "sleepEmptyDayConnectMessage": "Verbinde Health Connect/HealthKit in den Einstellungen und importiere aktuelle Schlafdaten.",
+  "sleepOpenSettingsButton": "Einstellungen öffnen",
+  "sleepImportNowButton": "Jetzt importieren",
+  "sleepImportFinishedRefreshing": "Schlafimport abgeschlossen. Aktualisiere...",
+  "sleepImportUnavailableSettingsHint": "Schlafimport nicht verfügbar. Berechtigungen in den Einstellungen prüfen.",
+  "sleepTimelineTitle": "Timeline",
+  "sleepTimelineUnavailable": "Für diese Nacht ist keine Schlafphasen-Timeline verfügbar.",
+  "sleepSessionTypeCore": "Hauptschlaf",
+  "sleepSessionTypeNap": "Nickerchen",
+  "sleepIntervalsDrawerTitle": "Schlafintervalle",
+  "sleepStageDeepLabel": "Tief",
+  "sleepStageLightLabel": "Leicht",
+  "sleepStageRemLabel": "REM",
+  "sleepStageAwakeLabel": "Wach",
+  "sleepScoreCardTitle": "Schlafqualität",
+  "sleepScoreUnavailableForNight": "Für diese Nacht ist kein Score verfügbar.",
+  "sleepScoreCompletenessLabel": "Score-Vollständigkeit: {value}",
+  "@sleepScoreCompletenessLabel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "sleepQualityGood": "Gut",
+  "sleepQualityAverage": "Durchschnittlich",
+  "sleepQualityPoor": "Schlecht",
+  "sleepQualityUnavailable": "Nicht verfügbar",
+  "sleepQualitySubtitleGood": "Die Erholung sah über Nacht stark aus.",
+  "sleepQualitySubtitleAverage": "Der Schlaf war okay, mit Verbesserungsraum.",
+  "sleepQualitySubtitlePoor": "Die Erholungssignale waren heute Nacht schwach.",
+  "sleepQualitySubtitleUnavailable": "Nicht genug Daten, um diese Nacht zu bewerten.",
+  "sleepQualityRegularityNotContributing": "Regelmäßigkeit hat nicht beigetragen (<5 gültige Tage).",
+  "sleepQualityRegularityPreliminary": "Regelmäßigkeit ist vorläufig (5-6 gültige Tage).",
+  "sleepQualityRegularityStable": "Regelmäßigkeit ist stabil ({days} Tage).",
+  "@sleepQualityRegularityStable": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "sleepRegularityNightView": "{count}-Nächte-Ansicht",
+  "@sleepRegularityNightView": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sleepMetricUnavailable": "Nicht verfügbar",
+  "sleepMetricDurationTitle": "Dauer",
+  "sleepMetricHeartRateTitle": "Herzfrequenz",
+  "sleepMetricRegularityTitle": "Regelmäßigkeit",
+  "sleepMetricDepthTitle": "Tiefe",
+  "sleepMetricInterruptionsTitle": "Unterbrechungen",
+  "sleepMetricDepthLowConfidence": "Niedrige Verlässlichkeit",
+  "sleepMetricDepthStagesAvailable": "Phasen verfügbar",
+  "sleepDurationUnavailable": "Dauerdaten sind nicht verfügbar.",
+  "sleepDurationStatusWithinTarget": "Im Zielbereich",
+  "sleepDurationStatusBelowTarget": "Unter Zielbereich",
+  "sleepDurationSubtitle": "Deine gesamte Schlafdauer für diese Nacht.",
+  "sleepDurationBenchmarkHint": "Viele Erwachsene profitieren von etwa 7–9 Stunden. Dieser Benchmark zeigt, wo deine Nacht in diesem Bereich liegt.",
+  "sleepDepthUnavailable": "Tiefendaten sind nicht verfügbar.",
+  "sleepDepthConfidenceTooLow": "Die Phasen-Verlässlichkeit ist zu niedrig für eine zuverlässige Tiefenaufschlüsselung.",
+  "sleepDepthBreakdownUnavailable": "Die Aufschlüsselung der Phasendauer ist für diese Nacht nicht verfügbar.",
+  "sleepDepthRatingRestorative": "Erholsam",
+  "sleepDepthRatingLightLeaning": "Eher leicht",
+  "sleepDepthStageConfidenceLabel": "Phasen-Verlässlichkeit: {value}",
+  "@sleepDepthStageConfidenceLabel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "sleepDepthSubtitle": "Phasenverteilung auf Basis abgeleiteter Timeline-Segmente.",
+  "sleepInterruptionsUnavailable": "Unterbrechungsdaten sind nicht verfügbar.",
+  "sleepInterruptionsStatusNoneDetected": "Keine erkannt",
+  "sleepInterruptionsStatusDetected": "Erkannt",
+  "sleepInterruptionsSubtitle": "Qualifizierte Wachunterbrechungen über Nacht.",
+  "sleepInterruptionsTotalWakeDuration": "Gesamte Wachdauer",
+  "sleepInterruptionsFootnote": "Diese Ansicht enthält nur qualifizierte Unterbrechungen aus abgeleiteten Analyseergebnissen.",
+  "sleepRegularityUnavailable": "Regelmäßigkeitsdaten sind nicht verfügbar.",
+  "sleepRegularityNightRange": "{count}-Nächte-Bereich",
+  "@sleepRegularityNightRange": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sleepRegularityStatusSufficientTrend": "Ausreichend Trenddaten",
+  "sleepRegularityStatusLimitedTrend": "Begrenzte Trenddaten",
+  "sleepRegularitySubtitle": "Einschlaf- und Aufwachfenster der letzten Nächte.",
+  "sleepRegularityAverageBedtime": "Durchschnittliche Schlafenszeit",
+  "sleepRegularityAverageWake": "Durchschnittliches Aufwachen",
+  "sleepHeartRateUnavailable": "Schlaf-Herzfrequenzdaten sind nicht verfügbar.",
+  "sleepHeartRateStatusNoSampleSeries": "Keine Messreihe für diese Nacht",
+  "sleepHeartRateStatusBaselineNotEstablished": "Baseline nicht etabliert",
+  "sleepHeartRateStatusComparisonUnavailable": "Baseline-Vergleich nicht verfügbar",
+  "sleepHeartRateStatusBelowBaseline": "Unter Baseline",
+  "sleepHeartRateStatusAboveBaseline": "Über Baseline",
+  "sleepHeartRateNoSamplesText": "Für diese Nacht sind keine gespeicherten Schlaf-Herzfrequenzmessungen verfügbar.",
+  "sleepHeartRateBaselineNotEstablishedText": "Baseline ist noch nicht etabliert. Das ist am Anfang neutral und erwartbar.",
+  "sleepHeartRateComparisonUnavailableText": "Baseline-Vergleich ist für diese Nacht derzeit nicht verfügbar.",
+  "sleepHeartRateDeltaText": "Deine Schlaf-HF liegt {direction} der Baseline um {delta} {unit}.",
+  "@sleepHeartRateDeltaText": {
+    "placeholders": {
+      "direction": {
+        "type": "String"
+      },
+      "delta": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "sleepHeartRateDirectionBelow": "unter",
+  "sleepHeartRateDirectionAbove": "über",
+  "sleepHeartRateComparedBaselineSubtitle": "Verglichen mit deiner etablierten Schlaf-Baseline.",
+  "sleepHeartRateNoBaselineSubtitle": "Baseline ist noch nicht etabliert. Das ist neutral.",
+  "sleepHeartRateSamplesUnavailable": "Für diese Nacht wurden keine Herzfrequenzmessungen gespeichert. Trenddiagramm nicht verfügbar.",
+  "sleepHeartRateDashedLineHint": "Gestrichelte Linie zeigt die Baseline ({value} {unit}).",
+  "@sleepHeartRateDashedLineHint": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "sleepBpmUnit": "bpm",
+  "sleepRawImportImportedAt": "Importiert am",
+  "sleepRawImportStatus": "Status",
+  "sleepRawImportSource": "Quelle",
+  "sleepRawImportApp": "App",
+  "sleepRawImportConfidence": "Vertrauen",
+  "sleepRawImportPayload": "Payload",
+  "adaptiveBodyweightTargetSectionTitle": "Adaptives Körperziel",
+  "adaptiveRecommendationSettingsSectionTitle": "Empfehlungs-Einstellungen",
+  "adaptiveGoalDirectionLabel": "Zielrichtung",
+  "adaptiveGoalLose": "Abnehmen",
+  "adaptiveGoalMaintain": "Gewicht halten",
+  "adaptiveGoalGain": "Zunehmen",
+  "adaptiveRatePerWeek": "{value} kg/Woche",
+  "@adaptiveRatePerWeek": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "adaptivePriorActivityLabel": "Alltagsaktivität (Basis)",
+  "adaptivePriorActivityLow": "Niedrige Aktivität",
+  "adaptivePriorActivityModerate": "Moderate Aktivität",
+  "adaptivePriorActivityHigh": "Hohe Aktivität",
+  "adaptivePriorActivityVeryHigh": "Sehr hohe Aktivität",
+  "adaptivePriorActivityHelpIntro": "Nur Alltagsaktivität (getrennt von Extra-Cardio):",
+  "adaptivePriorActivityHelpLowLine": "Niedrig: überwiegend sitzend, Schüler/Student oder Büro-Alltag.",
+  "adaptivePriorActivityHelpModerateLine": "Moderat: Mix aus Sitzen, Gehen und Stehen.",
+  "adaptivePriorActivityHelpHighLine": "Hoch: viel Gehen/Stehen oder körperlich aktiver Beruf.",
+  "adaptivePriorActivityHelpVeryHighLine": "Sehr hoch: sehr bewegungsreicher Alltag/Beruf mit dauerhaft hoher täglicher Aktivität.",
+  "adaptiveExtraCardioLabel": "Zusätzliches Cardio/Ausdauer außerhalb der App",
+  "adaptiveExtraCardioOption0": "0 h/Woche",
+  "adaptiveExtraCardioOption1": "1 h/Woche",
+  "adaptiveExtraCardioOption2": "2 h/Woche",
+  "adaptiveExtraCardioOption3": "3 h/Woche",
+  "adaptiveExtraCardioOption5": "5 h/Woche",
+  "adaptiveExtraCardioOption7Plus": "7+ h/Woche",
+  "adaptiveExtraCardioHelp": "Berücksichtige Joggen, Laufen, Radfahren, Schwimmen oder andere Ausdauer-Einheiten, die nicht als FITALGO-Workout erfasst sind.",
+  "onboardingAdaptiveGoalTitle": "Adaptive Ernährungsempfehlung",
+  "onboardingAdaptiveGoalSubtitle": "Wähle Richtung und Wochenrate. Wir erstellen eine konservative Starteinschätzung und passen sie mit deinen Logs an.",
+  "adaptiveRecommendationGenerating": "Wird erstellt...",
+  "adaptiveRecommendationRefresh": "Empfehlung aktualisieren",
+  "onboardingAdaptiveSummaryEmpty": "Stelle deine Zielwerte ein und tippe auf Aktualisieren, um eine Startempfehlung zu sehen.",
+  "onboardingAdaptiveSummaryTitle": "Empfehlungsvorschau",
+  "onboardingAdaptiveSummaryCalories": "Kalorien: {value} kcal",
+  "@onboardingAdaptiveSummaryCalories": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingAdaptiveSummaryProtein": "Protein: {value} g",
+  "@onboardingAdaptiveSummaryProtein": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingAdaptiveSummaryCarbs": "Kohlenhydrate: {value} g",
+  "@onboardingAdaptiveSummaryCarbs": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingAdaptiveSummaryFat": "Fett: {value} g",
+  "@onboardingAdaptiveSummaryFat": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingAdaptiveSummaryConfidence": "Datenbasis: {value}",
+  "@onboardingAdaptiveSummaryConfidence": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingAdaptiveSummaryApply": "Auf Tagesziele anwenden",
+  "onboardingAdaptiveSummaryApplied": "Auf Tagesziele angewendet",
+  "onboardingBodyFatPageTitle": "Körperfett %",
+  "onboardingBodyFatPageSubtitle": "Optionaler Schritt: Trage einen groben Schätzwert ein, wenn du ihn kennst.",
+  "onboardingBodyFatOptionalLabel": "Körperfett % (optional)",
+  "onboardingBodyFatOptionalHelper": "Optional: Nur eintragen, wenn du deinen Wert ungefähr kennst. Leer lassen ist völlig okay. Der Wert hilft, die Starteinschätzung besser zu personalisieren.",
+  "onboardingBodyFatHelpAction": "Wie kann ich das schätzen?",
+  "bodyFatGuidanceTitle": "Körperfett-% Orientierung",
+  "bodyFatGuidanceIntro": "Körperfett-Prozente lassen sich über das Aussehen nur grob schätzen. Das ist nur eine Orientierung, keine präzise Diagnose.",
+  "bodyFatGuidanceDisclaimer": "Das Erscheinungsbild kann bei gleichem KFA stark variieren, z. B. durch Muskelmasse, Fettverteilung, Genetik, Wassereinlagerung, Haltung und Licht.",
+  "bodyFatGuidanceSexLabel": "Bezugs-Geschlecht",
+  "bodyFatGuidancePercent": "{percent}%",
+  "@bodyFatGuidancePercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "bodyFatGuidanceMale10": "Sehr lean, klare Definition.",
+  "bodyFatGuidanceMale15": "Athletisch, sichtbar definiert.",
+  "bodyFatGuidanceMale20": "Sportlich, leicht weicher.",
+  "bodyFatGuidanceMale25": "Weniger Definition, mehr Weichheit an Taille und Bauch.",
+  "bodyFatGuidanceMale30": "Klar weicher, runder.",
+  "bodyFatGuidanceMale35": "Sehr weich, fast keine sichtbare Definition.",
+  "bodyFatGuidanceMale40": "Deutlich runderes Erscheinungsbild, keine sichtbare Definition.",
+  "bodyFatGuidanceFemale15": "Sehr lean, sehr definiert.",
+  "bodyFatGuidanceFemale20": "Lean und athletisch.",
+  "bodyFatGuidanceFemale25": "Fit, leicht weich.",
+  "bodyFatGuidanceFemale30": "Weicher, gesund wirkender Durchschnitt zwischen athletisch und normal.",
+  "bodyFatGuidanceFemale35": "Merklich weicher.",
+  "bodyFatGuidanceFemale40": "Deutlich weicher, insgesamt runderes Erscheinungsbild.",
+  "adaptiveRecommendationCardTitle": "Adaptive Empfehlung",
+  "adaptiveRecommendationEmptyBody": "Tracke Gewicht und Ernährung etwa eine Woche, um die erste wöchentliche Empfehlung freizuschalten.",
+  "adaptiveRecommendationGoalLine": "Ziel: {goal} ({rate})",
+  "@adaptiveRecommendationGoalLine": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "adaptiveRecommendationMaintenanceLine": "Erhaltungsschätzung: {value} kcal",
+  "@adaptiveRecommendationMaintenanceLine": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "adaptiveRecommendationMaintenanceRangeLine": "Wahrscheinlicher Bereich: {lower}-{upper} kcal",
+  "@adaptiveRecommendationMaintenanceRangeLine": {
+    "placeholders": {
+      "lower": {
+        "type": "int"
+      },
+      "upper": {
+        "type": "int"
+      }
+    }
+  },
+  "adaptiveRecommendationUncertaintyHintNarrow": "Dein wahrscheinlicher Erhaltungsbereich ist recht eng. Kleine tägliche Schwankungen sind normal.",
+  "adaptiveRecommendationUncertaintyHintModerate": "Dein wahrscheinlicher Erhaltungsbereich ist aktuell mittelbreit. Etwas Bewegung von Woche zu Woche ist normal.",
+  "adaptiveRecommendationUncertaintyHintWide": "Dein wahrscheinlicher Erhaltungsbereich ist noch breit. Das ist normal, solange wir mehr stabile Daten sammeln.",
+  "adaptiveRecommendationStabilizingHint": "Wir passen uns noch an deine letzte Phase an, daher kann sich die Schätzung aktuell stärker bewegen.",
+  "adaptiveRecommendationCaloriesValue": "{value} kcal",
+  "@adaptiveRecommendationCaloriesValue": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "adaptiveRecommendationProteinValue": "{value} g",
+  "@adaptiveRecommendationProteinValue": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "adaptiveRecommendationCarbsValue": "{value} g",
+  "@adaptiveRecommendationCarbsValue": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "adaptiveRecommendationFatValue": "{value} g",
+  "@adaptiveRecommendationFatValue": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "adaptiveRecommendationConfidenceLine": "Datenbasis: {value}",
+  "@adaptiveRecommendationConfidenceLine": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "adaptiveRecommendationDataBasisLine": "Datengrundlage: {windowDays} Tage, {weightLogs} Gewichtseinträge, {intakeDays} Intake-Tage",
+  "@adaptiveRecommendationDataBasisLine": {
+    "placeholders": {
+      "windowDays": {
+        "type": "int"
+      },
+      "weightLogs": {
+        "type": "int"
+      },
+      "intakeDays": {
+        "type": "int"
+      }
+    }
+  },
+  "adaptiveRecommendationActiveCaloriesLine": "Aktuelle aktive Kalorien: {value} kcal",
+  "@adaptiveRecommendationActiveCaloriesLine": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "adaptiveRecommendationCalculatedAtLine": "Berechnet am: {value}",
+  "@adaptiveRecommendationCalculatedAtLine": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "adaptiveRecommendationNextDueLine": "Nächste adaptive Empfehlung fällig: {value}",
+  "@adaptiveRecommendationNextDueLine": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "adaptiveRecommendationNextDueShort": "Nächste {value}",
+  "@adaptiveRecommendationNextDueShort": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "adaptiveRecommendationDueNowLine": "Diese Woche ist eine neue adaptive Empfehlung fällig.",
+  "adaptiveRecommendationDueNowShort": "Diese Woche fällig",
+  "adaptiveRecommendationMaintenanceLabel": "Erhaltungsschätzung",
+  "adaptiveRecommendationMaintenanceSourceLabel": "Profil-Prior + aktuelle Logs",
+  "adaptiveRecommendationMaintenanceUnit": "kcal/Tag",
+  "adaptiveRecommendationMacroTargetsLabel": "Empfohlene Ziele",
+  "adaptiveRecommendationTargetCaloriesLabel": "Ziel-kcal",
+  "adaptiveRecommendationDataQualityLabel": "Datenqualität",
+  "adaptiveRecommendationRecalculateNowAction": "Jetzt neu berechnen",
+  "adaptiveRecommendationRecalculating": "Wird neu berechnet...",
+  "adaptiveRecommendationApplying": "Wird angewendet...",
+  "adaptiveRecommendationApplyAction": "Empfehlung auf aktive Ziele anwenden",
+  "adaptiveRecommendationWarningCalorieFloor": "Empfehlung wurde durch ein Mindest-Kalorien-Sicherheitslimit begrenzt. Bitte Profil und aktuelle Logs vor dem Anwenden prüfen.",
+  "adaptiveRecommendationWarningUnresolvedFood": "Einige Ernährungseinträge konnten kalorisch nicht vollständig aufgelöst werden. Bitte prüfe deine letzten Logs vor dem Anwenden.",
+  "adaptiveRecommendationWarningLargeAdjustment": "Große Anpassung erkannt. Bitte prüfe vor dem Anwenden die Vollständigkeit deiner letzten Logs.",
+  "adaptiveRecommendationWarningMacroConstrained": "Die Makroverteilung wurde durch das Kalorienbudget begrenzt. Prüfe, ob deine Wochenrate zu aggressiv ist.",
+  "adaptiveRecommendationWarningConservative": "Hinweis: Die Empfehlung wurde aufgrund von Datenschwankungen konservativ angepasst.",
+  "adaptiveRecommendationDataBasisHintDefault": "Basiert auf deinen letzten Logs und deren Vollständigkeit.",
+  "adaptiveRecommendationDataBasisHintPriorOnly": "Aktuell nur auf Profil-/Prior-Daten basiert. Mit aktuellen Gewichts- und Intake-Logs wird die Anpassung präziser.",
+  "adaptiveRecommendationDataBasisHintSparseWeight": "Es gibt nur wenige aktuelle Gewichtseinträge, daher ist die Trendqualität begrenzt.",
+  "adaptiveRecommendationDataBasisHintSparseIntake": "Es gibt nur wenige aktuelle Intake-Logs, daher ist die Erhaltungsschätzung begrenzt.",
+  "adaptiveRecommendationDataBasisHintSparseWeightAndIntake": "Gewichts- und Intake-Logs sind aktuell spärlich, deshalb ist diese Empfehlung konservativer.",
+  "adaptiveConfidenceNotEnoughData": "Nur Profil-/Prior-Basis",
+  "adaptiveConfidenceLow": "Wenige aktuelle Logs",
+  "adaptiveConfidenceMedium": "Nutzbare aktuelle Logs",
+  "adaptiveConfidenceHigh": "Starke aktuelle Logs",
+  "adaptiveRecommendationRecalculatedSnack": "Empfehlung neu berechnet.",
+  "adaptiveRecommendationAppliedToGoalsSnack": "Empfehlung auf aktive Ziele angewendet.",
+  "adaptiveRecommendationNotAvailableSnack": "Keine Empfehlung zum Anwenden verfügbar.",
+  "settingsSectionApp": "App",
+  "settingsAppearanceSubtitle": "Design, Stil und Haptik anpassen",
+  "settingsShowSugarInDiaryOverviewTitle": "Zucker in Tagebuch-Übersicht anzeigen",
+  "settingsShowSugarInDiaryOverviewSubtitle": "Blendet Zucker in der oberen Tagesübersicht ein",
+  "settingsSectionHealthTracking": "Gesundheit & Tracking",
+  "settingsStepsSubtitle": "Tracking, Quellenrichtlinie und Provider",
+  "settingsSleepSubtitle": "Import, Berechtigungen und Schlafstatus",
+  "settingsPulseSubtitle": "Opt-in Pulsauswertung und Herzfrequenz-Zugriff",
+  "settingsHealthExportSubtitle": "Apple Health und Health Connect Export verwalten",
+  "settingsSectionNutritionAndData": "Ernährung & Daten",
+  "settingsSectionSupportAbout": "Support & Info",
+  "settingsHapticFeedbackTitle": "Haptisches Feedback",
+  "settingsHapticFeedbackSubtitle": "Leichte Vibrationen bei Bestätigungen und KI-Warten",
+  "stepsSettingsEnableTrackingTitle": "Schritte-Tracking aktivieren",
+  "stepsSettingsEnableTrackingSubtitle": "Schrittdaten aus Apple Health / Health Connect lesen",
+  "stepsSettingsSourcePolicyTitle": "Quellenrichtlinie",
+  "stepsSettingsSourcePolicyAutoDominant": "Auto (dominante Quelle)",
+  "stepsSettingsSourcePolicyAutoDominantSubtitle": "Empfohlen: eine Quelle pro Tag, um Doppelzählungen zu vermeiden.",
+  "stepsSettingsSourcePolicyMaxPerHour": "Zusammenführen (max pro Stunde)",
+  "stepsSettingsSourcePolicyMaxPerHourSubtitle": "Quellen kombinieren, indem pro Stunde der höchste Wert verwendet wird.",
+  "stepsSettingsProviderFilterTitle": "Provider-Filter",
+  "pulseTitle": "Puls",
+  "pulseChartTitle": "Pulsverlauf",
+  "pulseRangeLabel": "Bereich",
+  "pulseAverageLabel": "Durchschnitt",
+  "pulseRestingLabel": "Ruhepuls",
+  "pulseInsufficientData": "Zu wenige Pulswerte für eine verlässliche Kurve.",
+  "pulseMethodNote": "Der Durchschnitt ist zeitgewichtet. Der Ruhepuls ist ein vorsichtiger Schätzwert aus den niedrigsten 20% der Werte im gewählten Zeitraum.",
+  "pulseSampleCount": "{count, plural, =0{Keine Werte} one{1 Wert} other{{count} Werte}}",
+  "@pulseSampleCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "No": {}
+    }
+  },
+  "pulseQualityReady": "Gute Abdeckung",
+  "pulseQualityLimited": "Begrenzte Daten",
+  "pulseQualityInsufficient": "Sehr wenige Daten",
+  "pulseQualityNoData": "Keine Daten",
+  "pulseNoDataDisabled": "Pulsauswertung ist in den Einstellungen deaktiviert.",
+  "pulseNoDataPermissionDenied": "Pulserlaubnis ist erforderlich, um diese Auswertung zu zeigen.",
+  "pulseNoDataUnavailable": "Pulswerte sind auf diesem Gerät derzeit nicht verfügbar.",
+  "pulseNoDataQueryFailed": "Pulswerte konnten nicht gelesen werden.",
+  "pulseNoDataDefault": "Keine Pulswerte für diesen Zeitraum gefunden.",
+  "pulseSettingsEnableTitle": "Pulsauswertung aktivieren",
+  "pulseSettingsEnableSubtitle": "Liest Herzfrequenzdaten nur für die Pulsansicht, wenn du es einschaltest.",
+  "pulseSettingsPermissionTitle": "Herzfrequenz-Zugriff erlauben",
+  "pulseSettingsPermissionSubtitle": "Öffnet Apple Health oder Health Connect, um Pulswerte zu lesen.",
+  "pulseSettingsAnalysisSubtitle": "Zeigt Bereich, zeitgewichteten Durchschnitt und einen konservativen Ruhepuls-Schätzwert. Keine medizinische Diagnose.",
+  "pulseSettingsPermissionGranted": "Herzfrequenz-Zugriff ist bereit.",
+  "pulseSettingsPermissionFailed": "Herzfrequenz-Zugriff wurde nicht erteilt.",
+  "pulseOptInChip": "Opt-in",
+  "statisticsPulseDescription": "Bereich, zeitgewichteter Durchschnitt und Ruhepuls für ausgewählte Zeiträume.",
+  "statisticsPulseOpenCaption": "Öffnet die Pulsauswertung",
+  "healthExportTitle": "Health Export",
+  "healthExportAppleHealthTitle": "Apple Health Export",
+  "healthExportHealthConnectTitle": "Health Connect Export",
+  "healthExportDomainNutritionHydration": "Ernährung & Hydration",
+  "healthExportDomainWorkouts": "Workouts",
+  "healthExportStateIdle": "Leerlauf",
+  "healthExportStateExporting": "Export läuft",
+  "healthExportStateSuccess": "Erfolgreich",
+  "healthExportStateFailed": "Fehlgeschlagen",
+  "healthExportStateDisabled": "Deaktiviert",
+  "healthExportResultComplete": "Export abgeschlossen",
+  "healthExportResultFailed": "Export fehlgeschlagen",
+  "healthExportAppleHealthSubtitle": "Einweg-Export von FITALGO nach Apple Health",
+  "healthExportHealthConnectSubtitle": "Einweg-Export von FITALGO nach Health Connect",
+  "healthExportAppleHealthStatusTitle": "Export-Status Apple Health",
+  "healthExportHealthConnectStatusTitle": "Export-Status Health Connect",
+  "settingsBaseFoodLanguageTitle": "Anzeigesprache Grundnahrungsmittel",
+  "settingsBaseFoodLanguageSubtitle": "Wähle, in welcher Sprache Grundnahrungsmittel angezeigt werden.",
+  "settingsBaseFoodLanguageFollowApp": "App-Sprache verwenden",
+  "settingsBaseFoodLanguageEnglish": "Englisch",
+  "settingsBaseFoodLanguageGerman": "Deutsch",
+  "settingsBaseFoodLanguageFrench": "Französisch",
+  "settingsBaseFoodLanguageItalian": "Italienisch",
+  "settingsBaseFoodLanguageJapanese": "Japanisch",
+  "aiModelLabel": "Modell",
+  "autoBackupStoragePickerUnavailable": "Speicherordner-Auswahl nicht verfügbar. Bitte die App nach dem Update vollständig neu starten/neu installieren.",
+  "autoBackupFolderPickerFailed": "Ordnerauswahl fehlgeschlagen: {error}",
+  "@autoBackupFolderPickerFailed": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+  "healthExportPermissionDenied": "Berechtigung verweigert",
+  "healthExportAdapterUnavailable": "Adapter nicht verfügbar",
+  "healthExportPlatformUnavailable": "Plattform nicht verfügbar",
+  "healthExportPlatformNotInstalled": "Plattform nicht installiert",
+  "healthExportExportDisabled": "Export deaktiviert",
+  "onboardingMacrosStepTitle": "Makronährstoffe",
+  "onboardingMacrosStepSubtitle": "Wie setzt sich deine Ernährung zusammen?",
+  "statisticsProviderAppleHealth": "Apple Health",
+  "statisticsProviderHealthConnect": "Health Connect",
+  "statisticsProviderWithings": "Withings",
+  "statisticsProviderGarmin": "Garmin",
+  "statisticsProviderFitbit": "Fitbit",
+  "statisticsProviderLocal": "Lokal",
+  "unit_milliliters": "ml",
+  "unit_kilograms": "kg",
+  "mealEditorHintExample": "z. B. Hähnchen Bowl",
+  "mealEditorNoIngredientsYet": "Noch keine – kommt später",
+  "foodDetailSavedBaseDb": "Gespeichert (Basis-DB)",
+  "foodDetailExportError": "Export-Fehler: {error}",
+  "@foodDetailExportError": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+  "stepsModulePrevious": "Zurück",
+  "stepsModuleNext": "Weiter",
+  "stepsModuleTotalSteps": "Schritte insgesamt",
+  "stepsModuleThisWeek": "Diese Woche",
+  "stepsModuleThisMonth": "Diesen Monat",
+  "stepsModuleUpdated": "Aktualisiert {time}",
+  "@stepsModuleUpdated": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "stepsModuleScopeSwitcherSemantics": "Schrittansicht wechseln",
+  "stepsModuleDay": "Tag",
+  "stepsModuleWeek": "Woche",
+  "stepsModuleMonth": "Monat",
+  "stepsModuleHourlyTimeline": "Stündlicher Verlauf",
+  "stepsModuleTotal": "Gesamt",
+  "stepsModuleActiveHours": "Aktive Stunden",
+  "stepsModulePeakHour": "Aktivste Stunde",
+  "stepsModuleAvgPerDay": "Durchschnitt / Tag",
+  "stepsModuleGoalHit": "Ziel erreicht",
+  "stepsModuleGoalDays": "Tage am Ziel",
+  "diarySyncingSteps": "Schritte werden synchronisiert...",
+  "diaryLoadingSleep": "Schlaf wird geladen...",
+  "unit_milligrams": "mg",
+  "scannerPermissionRequired": "Kamerazugriff wird benötigt, um Barcodes zu scannen.",
+  "scannerPermissionPermanentlyDenied": "Der Kamerazugriff wurde dauerhaft verweigert. Bitte aktiviere ihn in den Einstellungen, um Barcodes zu scannen.",
+  "scannerOpenSettings": "Einstellungen öffnen",
+  "scannerGrantPermission": "Weiter",
+  "scannerAlignInstruction": "Barcode horizontal an der roten Laserlinie ausrichten",
+  "about_fitalgo": "Über FITALGO",
+  "aboutDescription": "FITALGO ist eine Offline-First Fitness-App zum Verfolgen von Workouts, Kalorien, Makros, Körpergewicht und Erholung – ganz ohne Werbung, Cloud-Zwang oder Tracking.",
+  "legal_notice": "Impressum",
+  "privacy_policy": "Datenschutzerklärung",
+  "terms_of_service": "Nutzungsbedingungen",
+  "view_in_browser": "Im Browser ansehen",
+  "legal_document_version": "Version",
+  "legal_document_last_updated": "Letzte Aktualisierung",
+  "used_libraries": "Verwendete Bibliotheken",
+  "licensing_info": "Lizenz-Informationen",
+  "project_website": "Projekt-Website",
+  "github_repository": "GitHub Repository",
+  "health_permission_dialog_title": "Gesundheitsdaten & Privatsphäre",
+  "health_permission_dialog_body": "FITALGO möchte deine Schrittdaten lesen, um dir tägliche/wöchentliche Statistiken anzuzeigen. Deine Daten bleiben lokal auf deinem Gerät; es gibt keinen externen Server.",
+  "health_permission_continue": "Fortfahren",
+  "health_permission_not_now": "Jetzt nicht",
+  "welcome_privacy_title": "Willkommen & Datenschutz",
+  "welcome_privacy_body": "Durch die Nutzung von FITALGO erklärst du dich mit der Verarbeitung deiner Daten einverstanden, wie sie in der Datenschutzerklärung und im Impressum beschrieben ist.",
+  "i_agree_to_privacy_policy": "Ich habe die Datenschutzerklärung gelesen und stimme der Verarbeitung meiner Gesundheitsdaten zu.",
+  "acceptTermsPrompt": "Ich akzeptiere die Nutzungsbedingungen",
+  "viewTermsInline": "Nutzungsbedingungen",
+  "accept_and_get_started": "Akzeptieren & Loslegen",
+  "about_section": "Über",
+  "legal_section": "Rechtliches",
+  "aiSettingsInstructionTitle": "Wie die KI-Mahlzeitenerkennung funktioniert",
+  "aiSettingsInstructionBody": "Diese Funktion nutzt KI zur Analyse von Lebensmittelbildern und liefert Nährwertschätzungen. Deine Bilder werden nur dann an den ausgewählten KI-Anbieter gesendet, wenn du die Funktion nutzt. Sie basiert auf einer Bring-Your-Own-Key (BYOK)-Architektur, wodurch deine Daten lokal auf dem Gerät bleiben, bis sie analysiert werden.",
+  "aiSettingsSetupGuideTitle": "Einrichtungs-Anleitung",
+  "aiSettingsSetupGuideBody": "Um diese Funktion zu nutzen, benötigst du einen API-Key von einem KI-Anbieter (z. B. Google Gemini, da hierfür aktuell ein kostenloser Key erhältlich ist).",
+  "aiSettingsGetApiKeyButton": "Schritt-für-Schritt Anleitung",
+  "legal_document_version_value": "1.2",
+  "legal_document_last_updated_value": "20. Mai 2026",
+  "muscleChest": "Brust",
+  "muscleBack": "Rücken",
+  "muscleShoulders": "Schultern",
+  "muscleBiceps": "Bizeps",
+  "muscleTriceps": "Trizeps",
+  "muscleQuads": "Quadrizeps",
+  "muscleHamstrings": "Beinbeuger",
+  "muscleGlutes": "Glutes",
+  "muscleCalves": "Waden",
+  "muscleLowerBack": "Unterer Rücken",
+  "muscleAbs": "Bauch",
+  "muscleAdductors": "Adduktoren",
+  "muscleForearms": "Unterarme",
+  "sleepDetailAnalysisHeader": "Detail-Analyse",
+  "sleepMetricDurationLabel": "Schlafdauer",
+  "sleepMetricContinuityLabel": "Kontinuität (WASO/SE)",
+  "sleepMetricDepthLabel": "Schlafphasen-Tiefe",
+  "sleepMetricTimingLabel": "Zirkadianes Timing",
+  "sleepMetricRegularityLabel": "Regelmäßigkeit",
+  "sleepBannerTstBottleneck": "Abzug für Schlafdauer active: Dein Gesamtschlafvolumen lag unter dem regenerativen Optimum von 6.5 Stunden, was den anabolen Hormonausstoß einschränkt.",
+  "sleepBannerRemBottleneck": "Abzug für REM-Phasen-Mangel: Dein REM-Schlaf lag unter 60 Minuten. Dies beeinträchtigt die neuronale Erholung und mentale Frische.",
+  "sleepBannerN3Bottleneck": "Abzug für Tiefschlaf-Mangel: Kritischer Mangel an N3-Tiefschlaf (<70 Min). Die physische Muskelgewebe-Reparatur ist suboptimal.",
+  "sleepBannerTimingBottleneck": "Abzug für zirkadiane Phasenverschiebung: Deine Schlafmitte lag nach 05:30 Uhr morgens. Schlaf gegen die innere Uhr vermindert die Schlafqualität und Insulinsensitivität.",
+  "sleepBannerDefaultPenalty": "Klinische Schutzbremse aktiv: Dein Schlafvolumen war suboptimal (<6h) oder das zirkadiane Timing (Einschlafzeitpunkt) war stark verschoben. Der Gesamtwert wurde limitiert.",
+  "infoTdeeTitle": "Adaptiver Kalorien- & TDEE-Schätzer",
+  "infoTdeeExplanation": "Schätzt deine täglichen Erhaltungskalorien (TDEE) basierend auf deinem Profil, deinen protokollierten Mahlzeiten und deinen Körpergewichtsänderungen.",
+  "infoTdeeKeyPoints": "• Gleicht tägliche Gewichtsschwankungen (Wasser, Glykogen) mithilfe eines gleitenden Durchschnitts aus.\n• Verwendet ein Bayes-inspiriertes rekursives Modell, das wöchentliche Ziele konservativ anpasst, um Überreaktionen zu vermeiden.\n• Warnt dich, wenn deine Protokolle unvollständig oder unregelmäßig sind.",
+  "infoTdeeTechnicalTitle": "Bayes-Filter & metabolisches Smoothing",
+  "infoTdeeTechnicalExplanation": "FITALGO modelliert deinen Stoffwechsel rekursiv als dynamischen Zustand über eine Bayes-Filter-Schleife. Der beobachtete tägliche Erhaltungsbedarf wird über die Kernroutine berechnet, wobei Änderungen des gleitenden Gewichtstrends berücksichtigt werden. An unprotokollierten Tagen wird ein Prozessrauschen-Koeffizient injiziert, um die Vertrauensgrenzen aufzuweiten. Dies dämpft nachfolgende Filter-Updates und verhindert eine Verzerrung der Stoffwechselberechnung durch kurzzeitige Wassereinlagerungen.",
+  "infoRecoveryTitle": "Muskelregenerations-Rechner",
+  "infoRecoveryExplanation": "Schätzt die muskelspezifische Bereitschaft und deine Regenerationskurven basierend auf deinem Trainingsvolumen, der Intensität und der Nähe zum Muskelversagen.",
+  "infoRecoveryKeyPoints": "• Berücksichtigt überlappende Muskelbelastungen (z. B. wird Bankdrücken der Brust, dem Trizeps und der vorderen Schulter angerechnet).\n• Skaliert die Regenerationsgeschwindigkeit basierend auf RIR/RPE und verlängert das Fenster bei Sätzen bis zum Muskelversagen.\n• Kalibriert die Basis-Erholungszeit je nach Größe der Muskelgruppe.",
+  "infoRecoveryTechnicalTitle": "Equivalent Set Fatigue & Piecewise Decay Model",
+  "infoRecoveryTechnicalExplanation": "Berechnet die dynamische Muskelbereitschaft über nicht-lineare Abklingskurven. Das Volumen-Tracking ordnet Sätze automatisch primären und sekundären Zielmuskeln zu, wodurch die Belastung bei Verbundübungen auf synergistische Fasern verteilt wird. Die Erholungsgeschwindigkeit skaliert basierend auf der Nähe zum Muskelversagen (RIR) und verhängt eine strikte Verlängerung für Sätze bis zum absoluten Versagen.",
+  "infoScientificReferencesButton": "Wissenschaftliche Referenzen & Quellen ansehen",
+  "infoScientificDisclaimer": "Diese Funktion basiert auf etablierter sportwissenschaftlicher und metabolischer Fachliteratur. Die vollständige Liste der begutachteten Quellen ist auf unserer Website verfügbar.",
+  "infoAiMealTitle": "KI-Mahlzeitenerkennung Hub",
+  "infoAiMealExplanation": "Trägt Mahlzeitenfotos oder Freitexte in strukturierte Tagebucheinträge ein und gleicht diese mit deiner privaten Produktdatenbank ab.",
+  "infoAiMealKeyPoints": "• Übersetzt ungenaue Beschreibungen (z. B. 'eine Scheibe Brot') in metrische Gewichtsschätzungen.\n• Gleicht KI-Vorschläge offline mit der lokalen Produktdatenbank du deinem Gerät ab.\n• Berechnet Nährwerte lokal auf deinem Gerät, anstatt Berechnungen an externe Server zu delegieren.",
+  "infoAiMealTechnicalTitle": "Hybrid BYOK KI & Jaro-Winkler-Matching",
+  "infoAiMealTechnicalExplanation": "Nutzt ein Bring-Your-Own-Key (BYOK) Datenschutzmodell. Die KI fungiert ausschließlich als Vorschlagsebene. Der Abgleich erfolgt offline über einen tokenbasierten Jaro-Winkler-Filter (Ähnlichkeit >= 0,82) gegen die SQLite-Datenbank. Dem KI-Anbieter wird die Nährwertberechnung per System-Prompt strikt untersagt.",
+  "infoSleepTitle": "Schlafqualität (SHS v3.5)",
+  "infoSleepExplanation": "Berechnet einen umfassenden Schlafindex aus Schlafmenge, Kontinuität, Schlafphasen-Tiefe, Timing und der täglichen Regelmäßigkeit.",
+  "infoSleepKeyPoints": "• Aggregiert fünf klinische Dimensionen über eine gewichtete Summe.\n• Reduziert automatisch die Anforderungen, wenn dein Wearable keine Wachphasen (WASO) oder Effizienz aufzeichnet.\n• Schützt dich durch stufenlose Soft-Cap-Multiplikatoren, die die Gesamtnote begrenzen, wenn ein wichtiger Wert (wie REM oder Tiefschlaf) gefährlich niedrig ist.",
+  "infoSleepTechnicalTitle": "Gewichtete Basis & Kontinuierliche Soft-Caps",
+  "infoSleepTechnicalExplanation": "Aggregiert fünf Primärbereiche über eine gewichtete lineare Summe: Schlafdauer (30%), Kontinuität (20%), Architektur (25%), Timing (15%) und Regelmäßigkeit (10%) mit dynamischer Matrix-Normalisierung bei fehlenden Datenströmen. Zum Schutz vor verzerrenden Durchschnittswerten bei fatalen Einbrüchen wird der Endwert abgewertet, wenn klinische Engpässe in den Schlafphasen oder im Timing erkannt werden.",
+  "tdeeRecalculationNotificationTitle": "TDEE-Berechnung abgeschlossen",
+  "tdeeRecalculationNotificationBody": "Neue Zielwerte: {calories} kcal | {protein}g Protein | {carbs}g Kohlenhydrate | {fat}g Fett",
+  "@tdeeRecalculationNotificationBody": {
+    "placeholders": {
+      "calories": {
+        "type": "int"
+      },
+      "protein": {
+        "type": "int"
+      },
+      "carbs": {
+        "type": "int"
+      },
+      "fat": {
+        "type": "int"
+      }
+    }
+  },
+  "recommendationBannerText": "Neue Zielwerte verfügbar ({delta} kcal).",
+  "@recommendationBannerText": {
+    "placeholders": {
+      "delta": {
+        "type": "String"
+      }
+    }
+  },
+  "recommendationBannerApply": "Anwenden",
+  "cancelingAndRollingBack": "Abbrechen, sicheres Zurückrollen...",
+  "sleepSyncTitle": "Schlafdaten synchronisieren...",
+  "backupExportTitle": "Backup exportieren...",
+  "backupImportTitle": "Backup importieren...",
+  "progressImportingNight": "Importiere Nacht {index}/{total}...",
+  "@progressImportingNight": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "progressExportingTable": "Exportiere {table}...",
+  "@progressExportingTable": {
+    "placeholders": {
+      "table": {
+        "type": "String"
+      }
+    }
+  },
+  "progressImportingTable": "Stelle {table} wieder her...",
+  "@progressImportingTable": {
+    "placeholders": {
+      "table": {
+        "type": "String"
+      }
+    }
+  },
+  "shareDailyLogTitle": "Tagesprotokoll",
+  "shareSleepStartTime": "Einschlafzeit",
+  "shareSleepEndTime": "Aufwachzeit",
+  "shareSleepDeep": "Tiefschlaf",
+  "shareSleepLight": "Leichtschlaf",
+  "shareSleepRem": "REM-Schlaf",
+  "shareSleepAwake": "Wach/Unterbrechungen",
+  "shareTotalWater": "Flüssigkeitszufuhr gesamt",
+  "shareNutritionSummary": "Ernährungszusammenfassung",
+  "shareSleepEfficiency": "Effizienz",
+  "shareSleepRestingHeartRate": "Ruhepuls",
+  "shareAsTextOrCopy": "Als Text teilen / kopieren",
+  "editExercise": "Übung bearbeiten",
+  "exerciseCopyCreated": "Kopie von '{exerciseName}' wurde erstellt.",
+  "copySystemExerciseTitle": "System-Übung kopieren",
+  "copySystemExerciseBody": "Diese Übung ist vom System bereitgestellt und kann nicht direkt bearbeitet werden. Möchtest du eine Kopie erstellen, um sie anzupassen?",
+  "createCopyAndEdit": "Kopie erstellen & bearbeiten",
+  "profileEdit": "Profil bearbeiten",
+  "selectBirthday": "Geburtsdatum wählen",
+  "exerciseNoteTitle": "Übungsnotiz",
+  "exerciseNoteHint": "Notizen oder Hinweise eingeben...",
+  "deleteNoteTooltip": "Notiz löschen",
+  "emptyStateAddFirstExerciseSubtitle": "Füge eine Übung hinzu, um mit dem Protokollieren zu beginnen.",
+  "syncRoutineTitle": "Routine aktualisieren?",
+  "syncRoutineSubtitle": "Struktur- oder Reihenfolgeänderungen erkannt.",
+  "syncRoutineBody": "Möchtest du die Routine '{routineName}' mit den aktuellen Workout-Daten (Übungen, Reihenfolge, Sätze) aktualisieren?",
+  "discard": "Verwerfen",
+  "updateNow": "Jetzt aktualisieren",
+  "syncRoutineSuccess": "Routine erfolgreich aktualisiert!",
+  "syncRoutineError": "Fehler beim Aktualisieren der Routine: {error}",
+  "createRoutineError": "Fehler beim Erstellen der Routine: {error}",
+  "nutritionPerQuantity": "Nährwerte pro {quantity}g",
+  "settingsLocalModelName": "Lokaler Modellname",
+  "settingsCustomBaseUrl": "Benutzerdefinierte Basis-URL",
+  "settingsCustomModelName": "Benutzerdefinierter Modellname",
+  "settingsAiFoodNameLanguage": "Sprache für KI-Lebensmittelnamen",
+  "settingsRequestTimeout": "Anforderungs-Timeout",
+  "settingsSeconds": "{seconds} Sekunden",
+  "semanticsApplyRecommendation": "Empfehlung anwenden",
+  "semanticsDismissBanner": "Banner schließen",
+  "importedWorkout": "Importiertes Workout",
+  "unknownExercise": "Unbekannte Übung",
+  "devExportBaseDb": "Basis-DB exportieren",
+  "initCheckingExercises": "Prüfe Übungen...",
+  "initLoadingRemoteManifest": "Remote-Manifest wird geladen...",
+  "initExercisesUpToDate": "Übungen aktuell",
+  "initNoDownloadRequired": "Kein Remote-Download erforderlich.",
+  "initLoadingExercises": "Lade Übungen...",
+  "initDownloadingRemoteCatalog": "Remote-Übungskatalog {version} wird heruntergeladen.",
+  "initPreparingImport": "Download wird für den Import vorbereitet...",
+  "initExercisesReady": "Übungen bereit",
+  "initImportingRemoteCatalog": "Remote-Übungskatalog {version} wird importiert.",
+  "initCheckingProductDatabase": "Prüfe Produktdatenbank ({country})...",
+  "initProductDatabaseUpToDate": "Produktdatenbank aktuell",
+  "initLoadingProductDatabase": "Lade Produktdatenbank...",
+  "initDownloadingProductBundle": "Remote-Produkt-Bundle {version} wird heruntergeladen.",
+  "initProductDatabaseReady": "Produktdatenbank bereit",
+  "initImportingProductBundle": "Remote-Produkt-Bundle {version} wird importiert.",
+  "initNoOffBundle": "Kein OFF-Bundle/Remote verfügbar. Vorhandene lokale OFF-Daten bleiben unverändert.",
+  "initEntriesProgress": "{processed} / {totalCount} Einträge",
+  "initUpdateTask": "Update {task}",
+  "initCheckingTask": "Prüfe {task}...",
+  "initTaskUpToDate": "{task} aktuell",
+  "initInitializing": "Initialisiere...",
+  "initPreparation": "Vorbereitung...",
+  "initReady": "Bereit",
+  "yearsOld": "{age} Jahre alt",
+  "customFoodsTitle": "Eigene Lebensmittel",
+  "deleteFoodConfirmTitle": "Lebensmittel löschen",
+  "deleteFoodConfirmBody": "Bist du sicher, dass du dieses eigene Lebensmittel löschen möchtest? Historische Einträge bleiben erhalten.",
+  "foodItemDeleted": "Lebensmittel gelöscht",
+  "copySystemFoodTitle": "System-Lebensmittel kopieren",
+  "copySystemFoodBody": "System-Lebensmittel können nicht direkt bearbeitet werden. Möchtest du eine eigene Kopie erstellen und bearbeiten?",
+  "foodCopyCreated": "Kopie erstellt: {name}",
+  "nutritionPer100g": "Nährwerte pro 100g",
+  "nutritionPerPortion": "Nährwerte pro Portion ({grams}g)",
+  "workoutConflictTitle": "Laufendes Training",
+  "workoutConflictContent": "Du hast bereits ein aktives Training. Möchtest du dieses fortsetzen oder verwerfen, um ein neues zu starten?",
+  "resumeWorkoutButton": "Training fortsetzen",
+  "discardAndStartButton": "Verwerfen & neu starten",
+  "profileTapToSetUp": "Tippen zum Einrichten",
+  "customLabel": "Eigene",
+  "noData": "Keine Daten",
+  "languageAuto": "Automatisch",
+  "aiValidationCostEstimation": "Kosten: ~{tokenCount} Tokens",
+  "@aiValidationCostEstimation": {
+    "placeholders": {
+      "tokenCount": {
+        "type": "num"
+      }
+    }
+  },
+  "showAllWithCount": "Alle anzeigen ({count})",
+  "@showAllWithCount": {
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
+  },
+  "repsCount": "{count, plural, =1{1 Wdh.} other{{count} Wdh.}}",
+  "@repsCount": {
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
+  },
+  "offDownloadTitle": "Datenbank-Kataloge herunterladen",
+  "offDownloadBody": "Um auf die vollständige Offline-Produktsuche, den Barcodescanner und die KI-Funktionen zuzugreifen, initialisiere bitte die lokalen Kataloge. Sie werden die neuesten Datenbank-Releases von GitHub herunterladen.",
+  "offDownloadConfirm": "Jetzt herunterladen",
+  "offDownloadCancel": "Später",
+  "offDownloadCTA": "Datenbank herunterladen",
+  "offPlaceholderText": "Für Ernährungsfunktionen ist die lokale Produktdatenbank erforderlich.",
+  "backupImportLockedTitle": "Datenbank-Katalog erforderlich",
+  "backupImportLockedBody": "Vor dem Importieren eines Backups müssen sowohl der Übungskatalog als auch der Lebensmittelkatalog vollständig heruntergeladen und initialisiert sein, um Dateninkonsistenzen zu vermeiden. Bitte laden Sie zuerst die erforderlichen Datenbanken herunter.",
+  "wgerPlaceholderText": "Der Übungskatalog erfordert das Herunterladen der lokalen Übungsdatenbank.",
+  "onboardingRegionTitle": "Region auswählen",
+  "onboardingRegionExplanation": "Wähle das Land aus, in dem du deine Lebensmittel kaufst. Dies stellt sicher, dass wir die richtige Open Food Facts-Datenbank für deine lokalen Produkte herunterladen.",
+  "onboardingRegionSettingsHint": "Du kannst dies später jederzeit unter Einstellungen → Ernährung → Datenbank-Region ändern."
+}
+

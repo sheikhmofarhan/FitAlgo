@@ -1,0 +1,28 @@
+Categories:
+  - Sports & Health
+License: GPL-3.0-or-later
+WebSite: https://github.com/rfivesix/fitalgo
+SourceCode: https://github.com/rfivesix/fitalgo
+IssueTracker: https://github.com/rfivesix/fitalgo/issues
+
+RepoType: git
+Repo: https://github.com/rfivesix/fitalgo.git
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+UpdateCheckData: .
+
+CurrentVersion: 0.9.34
+CurrentVersionCode: 90051
+
+Builds:
+  - versionName: 0.9.34
+    versionCode: 90051
+    commit: v0.9.34
+    gradle:
+      - yes
+  - versionName: 0.9.30
+    versionCode: 90047
+    commit: v0.9.30
+    gradle:
+      - yes

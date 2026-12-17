@@ -1,0 +1,4 @@
+"NSCameraUsageDescription" = "FITALGO verwendet die Kamera zum Scannen von Barcodes und fuer optionale KI-Mahlzeitenanalysen mit Fotos.";
+"NSHealthShareUsageDescription" = "FITALGO liest Schritte, Schlaf und Herzfrequenz aus Apple Health, um aktivierte Gesundheits- und Erholungsansichten anzuzeigen.";
+"NSHealthUpdateUsageDescription" = "FITALGO schreibt Messwerte, Ernaehrung, Fluessigkeit und Workouts in Apple Health, wenn du den einseitigen Gesundheitsexport aktivierst.";
+"NSPhotoLibraryUsageDescription" = "FITALGO verwendet den Zugriff auf die Fotomediathek fuer optionale KI-Mahlzeitenanalysen und Profilbilder.";

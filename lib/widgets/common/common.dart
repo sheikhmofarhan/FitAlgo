@@ -1,0 +1,18 @@
+/// Barrel file for common micro-widgets.
+///
+/// Import this single file to access all standardized UI building blocks:
+/// ```dart
+/// import 'package:fitalgo/widgets/common/common.dart';
+/// ```
+library;
+
+export 'app_card_container.dart';
+export 'app_metadata_row.dart';
+export 'app_section_header.dart';
+export 'time_range_filter.dart';
+export 'long_running_operation_overlay.dart';
+export 'platform_adaptive_switch.dart';
+export 'platform_adaptive_switch_list_tile.dart';
+export 'platform_adaptive_pickers.dart';
+export 'platform_adaptive_dropdown.dart';
+

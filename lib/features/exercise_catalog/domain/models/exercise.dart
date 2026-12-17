@@ -1,0 +1,221 @@
+// lib/models/exercise.dart
+import 'dart:convert' show jsonDecode, jsonEncode;
+import 'package:flutter/widgets.dart';
+
+/// Represents a physical exercise in the system.
+///
+/// Contains information about the exercise name, description, category,
+/// and the muscles targeted (primary and secondary).
+class Exercise {
+  /// Unique identifier for the exercise.
+  ///
+  /// Can be null if the exercise is newly created and not yet saved to the database.
+  final int? id; // Optional for newly created records
+
+  /// The global UUID identifier for database references.
+  final String? uuid;
+
+  /// The source tag ('user', 'wger', etc.)
+  final String source;
+
+  /// The UUID of the original system exercise replaced by this user exercise override.
+  final String? replacesExerciseId;
+
+  /// The name of the exercise in German.
+  final String nameDe;
+
+  /// The name of the exercise in English.
+  final String nameEn;
+
+  /// A detailed description of the exercise in German.
+  final String descriptionDe;
+
+  /// A detailed description of the exercise in English.
+  final String descriptionEn;
+
+  /// The category of the exercise (e.g., "Strength", "Cardio").
+  final String categoryName;
+
+  /// An optional path to an image representing the exercise.
+  final String? imagePath;
+
+  /// A list of primary muscles targeted by this exercise.
+  final List<String> primaryMuscles;
+
+  /// A list of secondary muscles targeted by this exercise.
+  final List<String> secondaryMuscles;
+
+  /// Creates a new [Exercise] instance.
+  const Exercise({
+    this.id,
+    this.uuid,
+    this.source = 'user',
+    this.replacesExerciseId,
+    required this.nameDe,
+    required this.nameEn,
+    required this.descriptionDe,
+    required this.descriptionEn,
+    required this.categoryName,
+    required this.primaryMuscles,
+    required this.secondaryMuscles,
+    this.imagePath,
+  });
+
+  // ---------- Parsing helpers ----------
+  static List<String> _parseMuscleList(dynamic raw) {
+    if (raw == null) return const [];
+    final s = raw.toString().trim();
+    if (s.isEmpty) return const [];
+
+    // JSON array?
+    if (s.startsWith('[')) {
+      try {
+        final data = jsonDecode(s);
+        if (data is List) {
+          return data
+              .map((e) => (e ?? '').toString().trim())
+              .where((e) => e.isNotEmpty)
+              .cast<String>()
+              .toList(growable: false);
+        }
+      } catch (_) {
+        // Falls back to CSV
+      }
+    }
+
+    // CSV (GROUP_CONCAT)
+    return s
+        .split(',')
+        .map((e) => e.trim())
+        .where((e) => e.isNotEmpty)
+        .toList(growable: false);
+  }
+
+  /// Creates an [Exercise] instance from a Map, typically from a database row.
+  ///
+  /// The [m] parameter must contain keys like 'id', 'name_de', 'name_en', etc.
+  factory Exercise.fromMap(Map<String, Object?> m) {
+    final primRaw = m['primaryMuscles_json_de'] ??
+        m['primaryMuscles_json_en'] ??
+        m['primaryMuscles'];
+    final secRaw = m['secondaryMuscles_json_de'] ??
+        m['secondaryMuscles_json_en'] ??
+        m['secondaryMuscles'];
+
+    return Exercise(
+      id: (m['id'] is num) ? (m['id'] as num).toInt() : m['id'] as int?,
+      uuid: m['uuid'] as String?,
+      source: (m['source'] ?? 'user') as String,
+      replacesExerciseId: m['replaces_exercise_id'] as String?,
+      nameDe: (m['name_de'] ?? '') as String,
+      nameEn: (m['name_en'] ?? '') as String,
+      descriptionDe: (m['description_de'] ?? '') as String,
+      descriptionEn: (m['description_en'] ?? '') as String,
+      categoryName: (m['category_name'] ?? '') as String,
+      imagePath: m['image_path'] as String?,
+      primaryMuscles: _parseMuscleList(primRaw),
+      secondaryMuscles: _parseMuscleList(secRaw),
+    );
+  }
+
+  // ---------- Model -> DB (for inserts/updates) ----------
+  //
+  // Note: We serialize muscles as CSV because the insert path
+  // in workout_database_helper currently expects CSV.
+  /// Converts the [Exercise] instance to a Map for database storage.
+  Map<String, Object?> toMap() {
+    return <String, Object?>{
+      if (id != null) 'id': id,
+      if (uuid != null) 'uuid': uuid,
+      'source': source,
+      if (replacesExerciseId != null) 'replaces_exercise_id': replacesExerciseId,
+      'name_de': nameDe,
+      'name_en': nameEn,
+      'description_de': descriptionDe,
+      'description_en': descriptionEn,
+      'category_name': categoryName,
+      'image_path': imagePath,
+      'primaryMuscles': jsonEncode(primaryMuscles),
+      'secondaryMuscles': jsonEncode(secondaryMuscles),
+    };
+  }
+
+  // ---------- convenient ----------
+  /// Creates a copy of this [Exercise] with the given fields replaced by the new values.
+  Exercise copyWith({
+    int? id,
+    String? uuid,
+    String? source,
+    String? replacesExerciseId,
+    String? nameDe,
+    String? nameEn,
+    String? descriptionDe,
+    String? descriptionEn,
+    String? categoryName,
+    String? imagePath,
+    List<String>? primaryMuscles,
+    List<String>? secondaryMuscles,
+  }) {
+    return Exercise(
+      id: id ?? this.id,
+      uuid: uuid ?? this.uuid,
+      source: source ?? this.source,
+      replacesExerciseId: replacesExerciseId ?? this.replacesExerciseId,
+      nameDe: nameDe ?? this.nameDe,
+      nameEn: nameEn ?? this.nameEn,
+      descriptionDe: descriptionDe ?? this.descriptionDe,
+      descriptionEn: descriptionEn ?? this.descriptionEn,
+      categoryName: categoryName ?? this.categoryName,
+      imagePath: imagePath ?? this.imagePath,
+      primaryMuscles: primaryMuscles ?? this.primaryMuscles,
+      secondaryMuscles: secondaryMuscles ?? this.secondaryMuscles,
+    );
+  }
+
+  /// Spawns a custom copy of a system exercise.
+  factory Exercise.duplicateAsCustom(Exercise original, {String? newUuid}) {
+    return Exercise(
+      id: null,
+      uuid: newUuid,
+      source: 'user',
+      replacesExerciseId: original.uuid,
+      nameDe: original.nameDe,
+      nameEn: original.nameEn,
+      descriptionDe: original.descriptionDe,
+      descriptionEn: original.descriptionEn,
+      categoryName: original.categoryName,
+      imagePath: original.imagePath,
+      primaryMuscles: List.from(original.primaryMuscles),
+      secondaryMuscles: List.from(original.secondaryMuscles),
+    );
+  }
+
+  // Optional hilfreich im UI:
+  /// Returns the name of the exercise localized to the user's language.
+  ///
+  /// Priority: [nameDe] for German, [nameEn] for other languages, then fallbacks.
+  String getLocalizedName(BuildContext context) {
+    final locale = Localizations.localeOf(context).languageCode;
+    if (locale == 'de' && nameDe.isNotEmpty) {
+      return nameDe;
+    }
+    if (nameEn.isNotEmpty) {
+      return nameEn;
+    }
+    return nameDe;
+  }
+
+  /// Returns the description of the exercise localized to the user's language.
+  ///
+  /// Priority: [descriptionDe] for German, [descriptionEn] for other languages, then fallbacks.
+  String getLocalizedDescription(BuildContext context) {
+    final locale = Localizations.localeOf(context).languageCode;
+    if (locale == 'de' && descriptionDe.isNotEmpty) {
+      return descriptionDe;
+    }
+    if (descriptionEn.isNotEmpty) {
+      return descriptionEn;
+    }
+    return descriptionDe;
+  }
+}
